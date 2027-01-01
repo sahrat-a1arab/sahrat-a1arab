@@ -86,3 +86,19 @@ if(micOn)Object.values(peers).forEach(pc=>stream.getTracks().forEach(t=>{if(!pc.
 <script>setInterval(function(){room.child("users").once("value",function(s){draw(s.val()||{})})},1000)</script>
 <script>setInterval(function(){document.querySelectorAll("div").forEach(function(d){if(d.children.length===0&&d.textContent.trim()==="مغلق"){d.textContent="فارغ";if(d.previousElementSibling)d.previousElementSibling.textContent="+"}})},500)</script>
 <script>alert("وصل 88")</script>
+<script>
+var p=document.createElement("div");
+p.style.cssText="display:none;position:fixed;inset:0;z-index:9999;background:#23232f;color:#fff;overflow:auto;padding:18px;direction:rtl;font-family:sans-serif";
+p.innerHTML='<div style="display:flex;justify-content:space-around;text-align:center;margin:10px 0 20px"><div>⭐<br>التقييمات</div><div>💎<br>الاشتراك الماسي</div><div>👑<br>VIP</div></div>'
++'<div style="background:#333341;border-radius:18px;padding:18px;margin-bottom:16px">👜 المخزون</div>'
++'<div style="background:#333341;border-radius:18px;padding:6px 18px;margin-bottom:16px;line-height:3.2">⭐ الأحداث<br>🎁 صندوق الكنز<br>🐾 الحيوانات الأليفة<br>📦 متجر ريترو<br>🌶️ موعد الأحلام</div>'
++'<div style="background:#333341;border-radius:18px;padding:6px 18px;line-height:3.2">💋 علاقاتي<br>🎓 المرشد<br>👁️ الضيوف &nbsp; 567<br>🛡️ النادي</div>'
++'<button id="closeP" style="width:100%;margin-top:20px;padding:14px;border:0;border-radius:14px;background:#6c4cf1;color:#fff;font-size:17px">رجوع للغرفة</button>';
+document.body.appendChild(p);
+var b=document.createElement("button");
+b.textContent="👤 حسابي";
+b.style.cssText="position:fixed;bottom:14px;left:14px;z-index:9998;padding:11px 16px;border:0;border-radius:24px;background:#6c4cf1;color:#fff;font-size:16px";
+b.onclick=function(){p.style.display="block"};
+document.body.appendChild(b);
+p.querySelector("#closeP").onclick=function(){p.style.display="none"};
+</script>
