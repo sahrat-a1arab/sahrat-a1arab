@@ -1,35 +1,96 @@
-<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;font-family:sans-serif;background:linear-gradient(#35c4ff,#2563eb);color:#fff;overflow:hidden}header{display:flex;justify-content:space-between;padding:12px}header button,.coins{background:#0007;color:#fff;border:0;border-radius:20px;padding:9px 14px}.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:15px;text-align:center}.seat{width:70px;height:70px;margin:auto;border-radius:18px;background:#fff3;border:3px solid #fff8;display:flex;align-items:center;justify-content:center;font-size:36px}.vip{border-color:gold}.speaking{box-shadow:0 0 25px #00ff88;border-color:#00ff88;transform:scale(1.08)}.name{font-size:12px;text-shadow:1px 1px #000}#chat{padding:10px;height:150px;overflow:auto}.msg{background:#0006;margin:5px;padding:8px;border-radius:12px;width:max-content;max-width:85%}.bar{position:fixed;bottom:0;left:0;right:0;background:#1c2140;padding:10px;display:flex;gap:8px}.bar input{flex:1;padding:12px;border-radius:20px;border:0}.bar button{padding:12px;border:0;border-radius:50%;font-size:18px}
-#panel{position:fixed;left:0;right:0;bottom:-100%;background:#211a35;border-radius:25px 25px 0 0;padding:15px;transition:.3s;z-index:5}#panel.open{bottom:0}.tabs{display:flex;gap:8px;overflow:auto}.tabs button{background:#3a3355;color:#fff;border:0;padding:10px 18px;border-radius:15px}.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.gift{background:#332b4d;border-radius:16px;padding:12px 4px;text-align:center;position:relative}.gift span{font-size:48px;display:block}.heart{position:absolute;top:5px;right:5px;background:#c026d3;border-radius:12px;padding:2px 7px;font-size:12px}.sel{outline:3px solid gold}.bottom{display:flex;gap:10px;margin-top:12px}.bottom select,.bottom button{flex:1;padding:13px;border-radius:18px;border:0}.bottom button{background:#e91e63;color:#fff}
-#fly{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:150px;z-index:9;pointer-events:none}</style></head>
-<body><header><button onclick="location.href='rooms.html'">⏻ خروج</button><div class="coins">🪙 <span id="coins"></span></div><button onclick="location.href='profile.html'">👤</button></header>
-<div class="seats" id="seats"></div><div id="chat"></div><div id="fly"></div>
-<div class="bar"><button onclick="panel.classList.add('open')">🎁</button><button id="mic" onclick="toggleMic()">🎤</button><input id="txt" placeholder="اكتب رسالة..."><button onclick="send()">➤</button></div>
-<div id="panel"><div class="tabs"><button>معتادون</button><button>النادي</button><button>ألماسيات</button><button onclick="panel.classList.remove('open')">✖</button></div><div class="gifts" id="gifts"></div>
-<div class="bottom"><select id="to"><option>لكل اللاعبين</option><option>الملك 🤴</option><option>نور 😍</option><option>الأسد 🦁</option><option>سارة 👑</option></select><select id="qty"><option>1</option><option>5</option><option>10</option><option>99</option></select><button onclick="sendGift()">إرسال 🎁</button></div></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سهرات العرب</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:linear-gradient(#1e1b4b,#312e81);color:#fff;height:100vh;display:flex;flex-direction:column}
+header{padding:12px;display:flex;justify-content:space-between;background:rgba(0,0,0,.3)}
+#seats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:15px;text-align:center}
+.seat{background:rgba(255,255,255,.12);border-radius:15px;padding:10px 5px;font-size:12px}
+.avatar{width:50px;height:50px;border-radius:50%;background:#475569;margin:auto;display:flex;align-items:center;justify-content:center;font-size:24px}
+.on .avatar{background:#f59e0b}
+#chat{flex:1;overflow-y:auto;padding:10px}
+.msg{background:rgba(255,255,255,.12);margin:6px;padding:8px 12px;border-radius:12px}
+.name{color:#facc15;font-weight:bold}
+#gifts{display:flex;gap:8px;padding:8px;overflow-x:auto}
+#gifts button{font-size:22px;background:rgba(255,255,255,.15);border:none;border-radius:12px;padding:8px}
+#box{display:flex;gap:8px;padding:10px;background:rgba(0,0,0,.4)}
+input{flex:1;border:none;border-radius:20px;padding:12px}
+button.send{background:#7c3aed;color:#fff;border:none;border-radius:20px;padding:0 18px}
+</style>
+</head>
+<body>
+<header><b>🎙️ سهرات العرب</b><span>🪙 <span id="coins">1000</span></span></header>
+<div id="seats"></div>
+<div id="chat"></div>
+<div id="gifts">
+<button onclick="gift('🌹 وردة')">🌹</button>
+<button onclick="gift('❤️ قلب')">❤️</button>
+<button onclick="gift('👑 تاج')">👑</button>
+<button onclick="gift('🚗 سيارة')">🚗</button>
+<button onclick="gift('✈️ طيارة')">✈️</button>
+<button onclick="mic()" id="micBtn">🎤</button>
+</div>
+<div id="box">
+<input id="text" placeholder="اكتب رسالتك...">
+<button class="send" onclick="send()">إرسال</button>
+</div>
 <script>
-if(!localStorage.name)location.href='login.html';if(!localStorage.coins)localStorage.coins=10000;
-let bots=[['🤴','الملك'],['😍','نور'],['🦁','الأسد'],['👑','سارة']],mySeat=-1,muted=true,sel=0,stream=null;
-let G=[['👄',10,20],['☕',10,20],['💋',10,20],['🧸',10,20],['💖',30,60],['🐻',50,100],['🥃',100,200],['🌹',10,20],['🦁',500,1000],['🚗',1000,2000],['👑',2000,5000],['💎',5000,10000]];
-function draw(){coins.textContent=localStorage.coins;seats.innerHTML='';
-for(let i=0;i<12;i++){let w=i<4?bots[i]:i===mySeat?[localStorage.avatar||'😎',localStorage.name+(localStorage.vip?' 💎':'')]:null;
-seats.innerHTML+=`<div onclick="take(${i})"><div id="seat${i}" class="seat ${w&&w[1].includes('💎')?'vip':''}">${w?w[0]:'+'}</div><div class="name">${w?w[1]:'مايك '+(i+1)}</div></div>`;}
-gifts.innerHTML=G.map((g,i)=>`<div class="gift ${i===sel?'sel':''}" onclick="sel=${i};draw()"><i class="heart">❤️+${g[2]}</i><span>${g[0]}</span>🪙 ${g[1]}</div>`).join('');}
-function take(i){if(i<4)return alert('المايك مشغول');mySeat=mySeat===i?-1:i;draw();if(mySeat>=0)add('🎤 صعدت على المايك، اضغط 🎤 جوه وشغل صوتك');}
-async function toggleMic(){if(mySeat<0)return alert('اصعد مايك فارغ أولاً');
-try{if(!stream){stream=await navigator.mediaDevices.getUserMedia({audio:true});
-let ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();src.connect(an);
-let data=new Uint8Array(an.frequencyBinCount);
-(function loop(){an.getByteFrequencyData(data);let v=data.reduce((a,b)=>a+b)/data.length;
-let el=document.getElementById('seat'+mySeat);if(el)el.classList.toggle('speaking',!muted&&v>25);requestAnimationFrame(loop);})();}
-muted=!muted;stream.getAudioTracks()[0].enabled=!muted;
-mic.textContent=muted?'🔇':'🎤';mic.style.background=muted?'':'#00c853';
-add(muted?'🔇 كتمت صوتك':'🎤 صوتك اشتغل، احجي هسه');}
-catch(e){alert('لازم تسمح للمتصفح يستخدم المايك 🎤');}}
-function add(t){chat.innerHTML+=`<div class="msg">${t}</div>`;chat.scrollTop=9999;}
-function send(){if(txt.value){add('<b>'+localStorage.name+':</b> '+txt.value);txt.value='';}}
-function sendGift(){let g=G[sel],total=g[1]*qty.value;if(+localStorage.coins<total)return alert('عملاتك ما تكفي');
-localStorage.coins-=total;panel.classList.remove('open');fly.textContent=g[0];fly.style.display='flex';
-setTimeout(()=>fly.style.display='none',2000);add(`🎁 ${localStorage.name} أرسل ${g[0]} ×${qty.value} إلى ${to.value}`);draw();}
-draw();add('👋 أهلاً '+localStorage.name+(localStorage.vip?' 💎':''));
-</script></body></html>
+firebase.initializeApp({
+apiKey:"AIzaSyAOW05gGyJYQRwn_rTKzsOl3Y6Vvj8C688",
+authDomain:"taaruf-alam.firebaseapp.com",
+databaseURL:"https://taaruf-alam-default-rtdb.firebaseio.com",
+projectId:"taaruf-alam",
+storageBucket:"taaruf-alam.firebasestorage.app",
+messagingSenderId:"21409512133",
+appId:"1:21409512133:web:a02c18e0f77ee73ba50eac"
+});
+const db=firebase.database();
+let name=localStorage.getItem("name")||prompt("شنو اسمك؟")||"زائر";
+localStorage.setItem("name",name);
+let coins=1000, micOn=false;
+
+// دخول الغرفة - يطلع على كرسي حقيقي
+let mySeat=db.ref("room/users").push();
+mySeat.set({name:name,mic:false});
+mySeat.onDisconnect().remove();
+
+db.ref("room/users").on("value",s=>{
+ let users=[]; s.forEach(u=>users.push(u.val()));
+ let html="";
+ for(let i=0;i<10;i++){
+   let u=users[i];
+   html+=`<div class="seat ${u?'on':''}"><div class="avatar">${u?'😎':'💺'}</div><div>${u?u.name:'فارغ'}</div><div>${u&&u.mic?'🎤 مفتوح':''}</div></div>`;
+ }
+ document.getElementById("seats").innerHTML=html;
+});
+
+function send(){
+ let t=document.getElementById("text"); if(!t.value.trim())return;
+ db.ref("room/chat").push({name:name,text:t.value});
+ t.value="";
+}
+function gift(g){
+ if(coins<100){alert("عملاتك خلصت");return}
+ coins-=100; document.getElementById("coins").innerText=coins;
+ db.ref("room/chat").push({name:name,text:"اهدى "+g});
+}
+function mic(){
+ micOn=!micOn;
+ document.getElementById("micBtn").innerText=micOn?"🔴🎤":"🎤";
+ mySeat.update({mic:micOn});
+}
+db.ref("room/chat").limitToLast(100).on("child_added",s=>{
+ let m=s.val(),d=document.createElement("div");
+ d.className="msg"; d.innerHTML=`<span class="name">${m.name}:</span> ${m.text}`;
+ document.getElementById("chat").appendChild(d);
+ document.getElementById("chat").scrollTop=999999;
+});
+document.getElementById("text").addEventListener("keypress",e=>{if(e.key=="Enter")send()});
+</script>
+</body>
+</html>
