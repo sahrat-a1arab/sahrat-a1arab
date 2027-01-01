@@ -12,3 +12,4 @@ function enter(n){localStorage.name=n;location.href='rooms.html';}
 function g(){if(!ok.checked)return alert('وافق على الشروط');firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(r=>enter(r.user.displayName)).catch(e=>alert(e.code+' '+e.message));}
 function guest(){if(!ok.checked)return alert('وافق على الشروط');enter('ضيف'+Math.floor(Math.random()*9000+1000));}
 </script></body></html>
+<script>firebase.auth().getRedirectResult().then(function(r){if(r.user)enter(r.user.displayName)}).catch(function(e){alert(e.message)});function g(){if(!document.getElementById("ok").checked)return alert("وافق على الشروط");firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}</script>
