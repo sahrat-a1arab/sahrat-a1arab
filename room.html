@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سهرات العرب</title>
 <style>*{box-sizing:border-box}body{position:fixed;inset:0;overflow:hidden;margin:0;font-family:Arial;background:linear-gradient(#1e1b4b,#312e81);color:#fff;height:100dvh;display:flex;flex-direction:column}
-header{padding:12px;display:flex;justify-content:space-between;font-weight:bold}
+header{padding:12px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+#profile{background:#ffffff22;border:0;color:#fff;border-radius:20px;padding:8px 12px;font-size:16px}
 #seats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px}
 .seat{text-align:center;font-size:12px;cursor:pointer}.ava{width:56px;height:56px;margin:auto;border-radius:50%;background:#ffffff22;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #ffffff44}
 .on{border-color:#22c55e;box-shadow:0 0 12px #22c55e}
@@ -8,24 +9,36 @@ header{padding:12px;display:flex;justify-content:space-between;font-weight:bold}
 #gifts{display:flex;gap:8px;padding:8px;overflow-x:auto}#gifts button{font-size:22px;border:0;border-radius:12px;padding:8px;background:#ffffff22;color:#fff}
 #bar{display:flex;gap:8px;padding:10px;background:#00000033}input{flex:1;padding:12px;border-radius:25px;border:0;font-size:16px}
 button{border:0;border-radius:25px;padding:0 18px;background:#7c3aed;color:#fff;font-weight:bold}#mic{background:#374151;font-size:20px;padding:0 14px}#mic.live{background:#dc2626}
+#box{position:fixed;inset:0;background:#000000aa;display:none;align-items:center;justify-content:center;z-index:9}
+#card{background:#312e81;padding:20px;border-radius:20px;width:90%;max-width:340px;text-align:center}
+#card input{width:100%;margin:12px 0;text-align:center}
+#avas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+#avas button{font-size:28px;background:#ffffff22;padding:8px;border-radius:50%}
+#avas button.sel{outline:3px solid #22c55e}
+#save{width:100%;padding:13px;font-size:16px}
 </style></head><body>
-<header><span>سهرات العرب 🎙️</span><span id="coins">1000 🪙</span></header>
-<div id="seats"></div><div id="chat"></div>
-<div id="gifts"></div>
+<header><span>سهرات العرب 🎙️</span><button id="profile">✏️ اسمي</button><span id="coins">1000 🪙</span></header>
+<div id="seats"></div><div id="chat"></div><div id="gifts"></div>
 <div id="bar"><button id="mic">🎤</button><input id="inp" placeholder="اكتب رسالة..."><button id="send">إرسال</button></div>
+<div id="box"><div id="card"><h3>اسمك وصورتك</h3><input id="newName" maxlength="20" placeholder="اكتب اسمك"><div id="avas"></div><button id="save">حفظ ✅</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyDemo",databaseURL:"https://taaruf-alam-default-rtdb.firebaseio.com",projectId:"taaruf-alam"});
 const db=firebase.database(),room=db.ref("rooms/main");
-let name=localStorage.getItem("name")||("ضيف"+Math.floor(1000+Math.random()*9000));localStorage.setItem("name",name);
+let name=localStorage.getItem("name")||("ضيف"+Math.floor(1000+Math.random()*9000));
+let avatar=localStorage.getItem("avatar")||"😎";
 let myId=localStorage.getItem("uid")||Math.random().toString(36).slice(2,9);localStorage.setItem("uid",myId);
 let coins=1000,mySeat=-1,stream=null,micOn=false;const peers={};
 const seatsEl=document.getElementById("seats"),chatEl=document.getElementById("chat");
-function draw(users={}){seatsEl.innerHTML="";for(let i=0;i<10;i++){let u=Object.values(users).find(x=>x.seat==i);let d=document.createElement("div");d.className="seat";d.innerHTML=`<div class="ava ${u&&u.mic?'on':''}">${u?'😎':'➕'}</div>${u?u.name:'فارغ'}${u&&u.mic?' 🎤':''}`;d.onclick=()=>{mySeat=i;room.child("users/"+myId).update({name,seat:i,mic:micOn})};seatsEl.appendChild(d)}}
+function me(){room.child("users/"+myId).update({name,avatar,seat:mySeat,mic:micOn})}
+function draw(users={}){seatsEl.innerHTML="";for(let i=0;i<10;i++){let u=Object.values(users).find(x=>x.seat==i);let d=document.createElement("div");d.className="seat";d.innerHTML=`<div class="ava ${u&&u.mic?'on':''}">${u?(u.avatar||'😎'):'➕'}</div>${u?u.name:'فارغ'}${u&&u.mic?' 🎤':''}`;d.onclick=()=>{mySeat=i;me()};seatsEl.appendChild(d)}}
 room.child("users").on("value",s=>{let users=s.val()||{};draw(users);Object.keys(users).forEach(id=>{if(id!=myId&&myId<id)makePeer(id,true)})});
-room.child("users/"+myId).onDisconnect().remove();
-room.child("users/"+myId).set({name,seat:-1,mic:false});
+room.child("users/"+myId).onDisconnect().remove();me();
+let pick=avatar;
+["😎","🦁","👑","🌹","🔥","⭐","🐺","🦅","💎","🎧","😍","🤴"].forEach(a=>{let b=document.createElement("button");b.textContent=a;if(a==pick)b.className="sel";b.onclick=()=>{pick=a;document.querySelectorAll("#avas button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};document.getElementById("avas").appendChild(b)});
+document.getElementById("profile").onclick=()=>{document.getElementById("newName").value=name;document.getElementById("box").style.display="flex"};
+document.getElementById("save").onclick=()=>{let v=document.getElementById("newName").value.trim();if(v)name=v;avatar=pick;localStorage.setItem("name",name);localStorage.setItem("avatar",avatar);document.getElementById("box").style.display="none";me();room.child("chat").push({name,text:"غير اسمه وصورته "+avatar})};
 function addMsg(t){let d=document.createElement("div");d.className="msg";d.textContent=t;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight}
 room.child("chat").limitToLast(50).on("child_added",s=>{let m=s.val();addMsg(m.name+": "+m.text)});
 document.getElementById("send").onclick=send;document.getElementById("inp").onkeydown=e=>{if(e.key=="Enter")send()};
@@ -35,18 +48,15 @@ function makePeer(id,init){if(peers[id])return peers[id];let pc=new RTCPeerConne
 pc.onicecandidate=e=>{if(e.candidate)room.child("signals/"+id+"/"+myId).push({type:"ice",c:e.candidate.toJSON()})};
 pc.ontrack=e=>{let a=document.getElementById("a"+id);if(!a){a=document.createElement("audio");a.id="a"+id;a.autoplay=true;a.playsInline=true;document.body.appendChild(a)}a.srcObject=e.streams[0];a.play().catch(()=>{})};
 pc.onnegotiationneeded=async()=>{try{let o=await pc.createOffer();await pc.setLocalDescription(o);room.child("signals/"+id+"/"+myId).push({type:"offer",sdp:pc.localDescription.toJSON()})}catch(e){}};
-if(stream)stream.getTracks().forEach(t=>pc.addTrack(t,stream));
-if(init)pc.createDataChannel("x");
-return pc}
+if(stream)stream.getTracks().forEach(t=>pc.addTrack(t,stream));if(init)pc.createDataChannel("x");return pc}
 room.child("signals/"+myId).on("child_added",async snap=>{let from=snap.key;let pc=makePeer(from,false);
 snap.ref.on("child_added",async s=>{let m=s.val();s.ref.remove();try{
 if(m.type=="offer"){await pc.setRemoteDescription(m.sdp);if(stream)stream.getTracks().forEach(t=>{if(!pc.getSenders().find(x=>x.track==t))pc.addTrack(t,stream)});let a=await pc.createAnswer();await pc.setLocalDescription(a);room.child("signals/"+from+"/"+myId).push({type:"answer",sdp:pc.localDescription.toJSON()})}
 else if(m.type=="answer")await pc.setRemoteDescription(m.sdp);
 else if(m.type=="ice")await pc.addIceCandidate(m.c);
-}catch(e){console.log(e)}})});
+}catch(e){}})});
 document.getElementById("mic").onclick=async()=>{let btn=document.getElementById("mic");
 if(!stream){try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert("لازم تسمح بالمايك")}}
-micOn=!micOn;stream.getAudioTracks().forEach(t=>t.enabled=micOn);btn.classList.toggle("live",micOn);btn.textContent=micOn?"🔴":"🎤";
-room.child("users/"+myId).update({name,seat:mySeat,mic:micOn});
+micOn=!micOn;stream.getAudioTracks().forEach(t=>t.enabled=micOn);btn.classList.toggle("live",micOn);btn.textContent=micOn?"🔴":"🎤";me();
 if(micOn)Object.values(peers).forEach(pc=>stream.getTracks().forEach(t=>{if(!pc.getSenders().find(x=>x.track==t))pc.addTrack(t,stream)}))};
 </script></body></html>
