@@ -1,0 +1,11 @@
+<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;font-family:sans-serif;background:#1b1035;color:#fff;text-align:center;padding:20px}h1{color:#ffd700}.card{background:#2a1b52;border:2px solid #ffd700;border-radius:20px;padding:20px;margin:15px 0}button{width:100%;padding:16px;border:0;border-radius:15px;background:#ffd700;font-size:18px;font-weight:bold}.back{background:#444;color:#fff;margin-top:10px}</style></head>
+<body><h1>👑 اشتراك VIP الماسي</h1><p id="st"></p>
+<div class="card"><h2>شهري</h2><h3>5,000 دينار</h3><p>إطار ذهبي + دخول غرفة VIP + هدايا خاصة</p><button onclick="act('شهري')">اشترك هسه</button></div>
+<div class="card"><h2>3 شهور ⭐</h2><h3>12,000 دينار</h3><p>كل المميزات + شارة ماسي</p><button onclick="act('3 شهور')">اشترك هسه</button></div>
+<div class="card"><h2>سنوي 👑</h2><h3>40,000 دينار</h3><p>كل المميزات + أولوية بالمايك</p><button onclick="act('سنوي')">اشترك هسه</button></div>
+<button class="back" onclick="location.href='profile.html'">رجوع لحسابي</button>
+<script>
+if(localStorage.vip)st.textContent='✅ اشتراكك مفعل: '+localStorage.vip;
+function act(p){localStorage.vip=p;alert('🎉 تم تفعيل VIP '+p);location.href='profile.html';}
+</script></body></html>
