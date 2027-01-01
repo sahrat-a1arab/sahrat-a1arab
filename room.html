@@ -189,3 +189,24 @@ pages[items[0]]='<p>رصيدك: 🪙 <span id="bal">'+coins+'</span> عملة</p
 +'<button onclick="charge()" style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">💳 اشحن الآن</button>';
 showMenu();
 </script>
+<script>
+var method="";
+function pickMethod(m){method=m;document.getElementById("mname").textContent=m;alert("اخترت الدفع بـ "+m)}
+pages[items[0]]='<p>رصيدك: 🪙 <span id="bal">'+coins+'</span> عملة</p>'
++'<p>1️⃣ اختر طريقة الشحن:</p>'
++'<button onclick="pickMethod(\'آسياسيل\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#e91e63;color:#fff;font-size:16px">📱 آسياسيل</button>'
++'<button onclick="pickMethod(\'زين\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#7b1fa2;color:#fff;font-size:16px">📱 زين</button>'
++'<button onclick="pickMethod(\'كورك\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#f57c00;color:#fff;font-size:16px">📱 كورك</button>'
++'<button onclick="pickMethod(\'زين كاش\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#512da8;color:#fff;font-size:16px">💜 زين كاش</button>'
++'<button onclick="pickMethod(\'آسيا حوالة\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#c2185b;color:#fff;font-size:16px">💗 آسيا حوالة</button>'
++'<button onclick="pickMethod(\'كي كارد\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#1565c0;color:#fff;font-size:16px">💳 كي كارد</button>'
++'<p>الطريقة المختارة: <b id="mname">ما اخترت بعد</b></p>'
++'<p>2️⃣ اختر الباقة:</p>'
++'<button onclick="pick(1000,1000)" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#4caf50;color:#fff;font-size:17px">🪙 1000 عملة = 1000 دينار</button>'
++'<button onclick="pick(5000,5000)" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#388e3c;color:#fff;font-size:17px">🪙 5000 عملة = 5000 دينار</button>'
++'<button onclick="pick(10000,10000)" style="width:100%;padding:14px;margin-bottom:14px;border:0;border-radius:12px;background:#1b5e20;color:#fff;font-size:17px">🪙 10000 عملة = 10000 دينار</button>'
++'<p>3️⃣ دخل كود الكارت أو رقم العملية:</p>'
++'<input id="code" type="number" placeholder="كود الكارت / رقم العملية" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;font-size:17px;box-sizing:border-box">'
++'<button onclick="if(!method){alert(\'اختر طريقة الشحن أولاً\')}else{charge()}" style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">💳 اشحن الآن</button>';
+showMenu();
+</script>
