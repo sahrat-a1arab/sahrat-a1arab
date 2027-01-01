@@ -63,3 +63,4 @@ if(micOn)Object.values(peers).forEach(pc=>stream.getTracks().forEach(t=>{if(!pc.
 <script>document.getElementById("seats").remove();</script>
 <script>box.remove();</script>
 <script>document.body.insertBefore(box,document.getElementById("chat"));draw({});</script>
+<script>var b=document.createElement("button");b.textContent="نزول ⬇️";b.onclick=function(){mySeat=-1;room.child("users/"+myId).update({seat:-1});try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}document.querySelectorAll(".seat").forEach(function(s){if(s.textContent.includes("علوش"))s.innerHTML='<div class="ava">➕</div>فارغ'})};document.querySelector(".bar").appendChild(b);</script>
