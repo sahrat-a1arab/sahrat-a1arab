@@ -43,7 +43,7 @@ t.textContent=new URLSearchParams(location.search).get('n')||'الغرفة';
 let p=+localStorage.pts||1000;function show(){pts.textContent=p;localStorage.pts=p}show();
 let names=['المالك 👑','مايك 2','مايك 3','مايك 4','مايك 5','مايك 6','مايك 7','مايك 8'];
 seats.innerHTML=names.map((n,i)=>`<div class="seat" onclick="take(this,${i})"><div class="av">${i?'➕':'😎'}</div><span>${n}</span></div>`).join('');
-function take(e,i){if(i){e.querySelector('.av').textContent='🎤';e.querySelector('span').textContent='انت';add('🎤 صعدت على المايك')}}
+function take(e,i){if(!i)return;let a=e.querySelector('.av'),s=e.querySelector('span');if(s.textContent=='انت'){a.textContent='➕';s.textContent='مايك '+(i+1);add('⬇️ نزلت من المايك')}else{a.textContent='🎤';s.textContent='انت';add('🎤 صعدت على المايك')}}
 function add(x){c.innerHTML+='<p>'+x+'</p>';c.scrollTop=99999}
 function send(){if(m.value){add('💬 '+m.value);m.value=''}}
 let G=[['🌹 وردة',10],['❤️ قلب',50],['🎁 هدية',100],['💎 ألماس',200],['👑 تاج',500],['🚗 سيارة',1000]];
