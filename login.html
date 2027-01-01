@@ -9,7 +9,6 @@
 <script>
 firebase.initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"});
 function enter(n){localStorage.name=n;location.href='rooms.html';}
-firebase.auth().getRedirectResult().then(r=>{if(r.user)enter(r.user.displayName)}).catch(e=>alert(e.message));
-function g(){alert('اشتغل '+typeof firebase);if(!ok.checked)return alert('وافق على الشروط');firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());}
+function g(){if(!ok.checked)return alert('وافق على الشروط');firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(r=>enter(r.user.displayName)).catch(e=>alert(e.code+' '+e.message));}
 function guest(){if(!ok.checked)return alert('وافق على الشروط');enter('ضيف'+Math.floor(Math.random()*9000+1000));}
 </script></body></html>
