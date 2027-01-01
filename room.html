@@ -77,3 +77,4 @@ if(micOn)Object.values(peers).forEach(pc=>stream.getTracks().forEach(t=>{if(!pc.
 <script>document.addEventListener("click",function(e){if(e.target.textContent.trim().indexOf("نزول")>-1)alert(e.target.tagName+" | "+e.target.className+" | "+e.target.getAttribute("onclick"))},true)</script>
 <script>document.addEventListener("click",function(e){if(e.target.textContent.indexOf("نزول")>-1){e.stopPropagation();mySeat=-1;micOn=false;if(stream)stream.getAudioTracks().forEach(function(t){t.enabled=false});room.child("users/"+myId).update({name:name,avatar:avatar,seat:-1,mic:false});alert("نزلت من المايك")}},true)</script>
 <script>var _a2=window.alert;window.alert=function(m){var s=String(m);if(s.indexOf("BUTTON")===0||s==="نزلت من المايك")return;_a2(m)}</script>
+<script>window.alert=_a2</script>
