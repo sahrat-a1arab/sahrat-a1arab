@@ -111,3 +111,30 @@ p.innerHTML=items.map(function(x){return '<div onclick="alert(\''+x+'\')" style=
 +'<button onclick="p.style.display=\'none\'" style="width:100%;padding:15px;border:0;border-radius:14px;background:#6c4cf1;color:#fff;font-size:17px">رجوع للغرفة</button>';
 </script>
 <script>window.alert=_a2</script>
+<script>
+var pages={
+"⭐ التقييمات":"<p>تقييمك: ⭐⭐⭐⭐⭐ 4.9</p><p>أحمد: ⭐⭐⭐⭐⭐</p><p>سارة: ⭐⭐⭐⭐</p><p>علي: ⭐⭐⭐⭐⭐</p>",
+"💎 الاشتراك الماسي":"<p>💎 أسبوع: 500 عملة</p><p>💎 شهر: 1500 عملة</p><p>💎 سنة: 10000 عملة</p><button onclick=\"alert('تم الاشتراك 💎')\" style=\"width:100%;padding:14px;border:0;border-radius:12px;background:#00bcd4;color:#fff;font-size:17px\">اشترك الآن</button>",
+"👑 VIP":"<p>مستواك: VIP 1 👑</p><p>المزايا: إطار ذهبي، دخول مميز، هدايا خاصة</p><button onclick=\"alert('أهلاً بك في VIP 👑')\" style=\"width:100%;padding:14px;border:0;border-radius:12px;background:#ffb300;color:#fff;font-size:17px\">تفعيل VIP</button>",
+"👜 المخزون":"<p>🎁 صندوق هدايا ×3</p><p>🌹 وردة ×10</p><p>💎 جوهرة ×5</p><p>👑 تاج ×1</p>",
+"⭐ الأحداث":"<p>🎉 مسابقة أجمل غرفة</p><p>🎤 سهرة غنائية الليلة 10 مساءً</p><p>🏆 تحدي الهدايا الأسبوعي</p>",
+"🎁 صندوق الكنز":"<p>افتح الصندوق واربح عملات!</p><button onclick=\"alert('ربحت '+(Math.floor(Math.random()*500)+50)+' عملة 🪙')\" style=\"width:100%;padding:16px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px\">🎁 افتح الصندوق</button>",
+"🐾 الحيوانات الأليفة":"<p>🐱 قطتي: لولو</p><p>🐶 كلبي: روكي</p><p>🦜 ببغاء: كوكو</p>",
+"📦 متجر ريترو":"<p>📻 راديو قديم: 200 عملة</p><p>📺 تلفزيون ريترو: 500 عملة</p><p>🎮 أتاري: 800 عملة</p>",
+"🌶️ موعد الأحلام":"<p>💘 ابحث عن شريكك المثالي</p><button onclick=\"alert('جاري البحث عن موعد... 💘')\" style=\"width:100%;padding:14px;border:0;border-radius:12px;background:#e91e63;color:#fff;font-size:17px\">ابدأ البحث</button>",
+"💋 علاقاتي":"<p>❤️ لا توجد علاقات بعد</p><p>أضف أصدقاء من الغرف لبدء علاقة</p>",
+"🎓 المرشد":"<p>🎓 مرشدك: أستاذ سامي</p><p>المستوى: 5 من 10</p><p>أكمل مهامك اليومية للتقدم</p>",
+"👁️ الضيوف 567":"<p>👁️ زار صفحتك 567 شخص</p><p>آخر الزوار: أحمد، سارة، علي، نور</p>",
+"🛡️ النادي":"<p>🛡️ ناديك: سهرات العرب</p><p>الأعضاء: 128</p><p>الترتيب: #3 🏆</p>"
+};
+function showMenu(){
+p.innerHTML=items.map(function(x,i){return '<div onclick="openItem('+i+')" style="background:#333341;border-radius:16px;padding:17px;margin-bottom:12px;font-size:18px;cursor:pointer">'+x+'</div>'}).join("")
++'<button onclick="p.style.display=\'none\'" style="width:100%;padding:15px;border:0;border-radius:14px;background:#6c4cf1;color:#fff;font-size:17px">رجوع للغرفة</button>';
+}
+function openItem(i){
+var t=items[i];
+p.innerHTML='<h2 style="color:#fff">'+t+'</h2><div style="background:#333341;border-radius:16px;padding:18px;font-size:17px;line-height:2">'+pages[t]+'</div>'
++'<button onclick="showMenu()" style="width:100%;padding:15px;margin-top:14px;border:0;border-radius:14px;background:#6c4cf1;color:#fff;font-size:17px">⬅ رجوع للقائمة</button>';
+}
+showMenu();
+</script>
