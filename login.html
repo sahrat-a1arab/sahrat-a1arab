@@ -1,20 +1,15 @@
-<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<style>
-body{margin:0;font-family:sans-serif;background:#171a2e;color:#fff}
-.hero{height:42vh;background:linear-gradient(#7c4dff,#171a2e);display:flex;align-items:center;justify-content:center}
-.logo{font-size:54px;font-weight:bold;text-align:center;line-height:1.2}
-.wrap{padding:20px}
-button{display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:16px;font-size:18px;background:#262b45;color:#fff}
-input{padding:15px;margin:6px 0;border:0;border-radius:14px;font-size:16px}
-.txt{width:100%;box-sizing:border-box}
-#form{display:none}.go{background:#7c4dff}
-</style>
+<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;font-family:sans-serif;background:#171a2e;color:#fff;text-align:center}h1{padding:80px 0 40px;font-size:54px;background:linear-gradient(#7c4dff,#171a2e);margin:0}button{display:block;width:90%;margin:12px auto;padding:16px;border:0;border-radius:16px;font-size:18px;background:#262b45;color:#fff}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-</head><body>
-<div class="hero"><div class="logo">سهرة<br>العرب</div></div>
-<div class="wrap">
-<label><input type="checkbox" id="ok"> أوافق على شروط الاستخدام وسياسة الخصوصية</label>
-<button onclick="gLogin()">🌐 الدخول باستخدام Google</button
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script></head>
+<body><h1>سهرة<br>العرب</h1>
+<label><input type="checkbox" id="ok"> أوافق على الشروط</label>
+<button onclick="g()">🌐 الدخول باستخدام Google</button>
+<button onclick="guest()">👤 المتابعة كضيف</button>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"});
+function enter(n){localStorage.name=n;location.href='rooms.html';}
+firebase.auth().getRedirectResult().then(r=>{if(r.user)enter(r.user.displayName)}).catch(e=>alert(e.message));
+function g(){alert('اشتغل '+typeof firebase);if(!ok.checked)return alert('وافق على الشروط');firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());}
+function guest(){if(!ok.checked)return alert('وافق على الشروط');enter('ضيف'+Math.floor(Math.random()*9000+1000));}
+</script></body></html>
