@@ -1,35 +1,38 @@
-<html dir="rtl"><head><meta charset="UTF-8">
+<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <style>
 body{margin:0;font-family:sans-serif;background:#171a2e;color:#fff}
 .hero{height:42vh;background:linear-gradient(#7c4dff,#171a2e);display:flex;align-items:center;justify-content:center}
 .logo{font-size:54px;font-weight:bold;text-align:center;line-height:1.2}
 .wrap{padding:20px}
-.terms{display:block;margin:15px 0;color:#ccc}
 button{display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:16px;font-size:18px;background:#262b45;color:#fff}
-input{width:100%;box-sizing:border-box;padding:15px;margin:6px 0;border:0;border-radius:14px;font-size:16px}
-#form{display:none}
-.go{background:#7c4dff}
+input{padding:15px;margin:6px 0;border:0;border-radius:14px;font-size:16px}
+.txt{width:100%;box-sizing:border-box}
+#form{display:none}.go{background:#7c4dff}
 </style></head><body>
 <div class="hero"><div class="logo">سهرة<br>العرب</div></div>
 <div class="wrap">
-<label class="terms"><input type="checkbox" id="ok"> أوافق على <b>شروط الاستخدام</b> و <b>سياسة الخصوصية</b></label>
-<button onclick="google()">🌐 الدخول باستخدام Google</button>
-<button onclick="form.style.display='block'">الدخول بالبريد الإلكتروني</button>
+<label><input type="checkbox" id="ok"> أوافق على شروط الاستخدام وسياسة الخصوصية</label>
+<button id="gbtn">🌐 الدخول باستخدام Google</button>
+<button id="ebtn">الدخول بالبريد الإلكتروني</button>
 <div id="form">
-<input id="name" placeholder="اسمك">
-<input id="contact" placeholder="البريد الإلكتروني">
-<input id="pass" type="password" placeholder="كلمة المرور">
-<button class="go" onclick="login()">دخول</button>
-<button onclick="guest()">👤 المتابعة كضيف</button>
+<input class="txt" id="nm" placeholder="اسمك">
+<input class="txt" id="ct" placeholder="البريد الإلكتروني">
+<input class="txt" id="ps" type="password" placeholder="كلمة المرور">
+<button class="go" id="lbtn">دخول</button>
+<button id="guestbtn">👤 المتابعة كضيف</button>
 </div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const auth=getAuth(initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",storageBucket:"taaruf-a1am.firebasestorage.app",messagingSenderId:"21409512133",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"}));
-function check(){if(!ok.checked){alert('أولاً وافق على الشروط');return false;}return true;}
-function enter(n){localStorage.name=n;location.href='rooms.html';}
-window.google=async()=>{if(!check())return;try{let r=await signInWithPopup(auth,new GoogleAuthProvider());enter(r.user.displayName||r.user.email);}catch(e){alert(e.message);}};
-window.login=()=>{if(!check())return;if(!name.value)return alert('اكتب اسمك');localStorage.contact=contact.value;enter(name.value);};
-window.guest=()=>{if(!check())return;enter('ضيف'+Math.floor(Math.random()*9000+1000));};
+const $=id=>document.getElementById(id);
+const check=()=>{if(!$('ok').checked){alert('أولاً وافق على الشروط');return false;}return true;};
+const enter=n=>{localStorage.name=n;location.href='rooms.html';};
+onAuthStateChanged(auth,u=>{if(u&&sessionStorage.g)enter(u.displayName||u.email);});
+$('gbtn').onclick=async()=>{if(!check())return;sessionStorage.g=1;try{let r=await signInWithPopup(auth,new GoogleAuthProvider());enter(r.user.displayName||r.user.email);}catch(e){alert(e.code+' '+e.message);}};
+$('ebtn').onclick=()=>$('form').style.display='block';
+$('lbtn').onclick=()=>{if(!check())return;if(!$('nm').value)return alert('اكتب اسمك');enter($('nm').value);};
+$('guestbtn').onclick=()=>{if(check())enter('ضيف'+Math.floor(Math.random()*9000+1000));};
 </script></body></html>
