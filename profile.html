@@ -1,0 +1,21 @@
+<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;font-family:sans-serif;background:#f3e9dc;color:#222}.top{background:linear-gradient(#7b5ea7,#a98bd4);color:#fff;padding:18px;text-align:center}.ava{width:90px;height:90px;margin:auto;border-radius:50%;background:#fff;font-size:52px;display:flex;align-items:center;justify-content:center;border:4px solid gold}.vip{background:linear-gradient(90deg,#3b2d5c,#7b5ea7);color:gold;margin:14px;padding:16px;border-radius:16px;font-size:19px;display:flex;justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:6px 14px}.it{background:#fff;border-radius:16px;padding:16px 4px;text-align:center;font-size:15px}.it div{font-size:34px}.list{margin:14px;background:#fff;border-radius:16px}.list div{padding:17px;border-bottom:1px solid #eee;font-size:18px;display:flex;justify-content:space-between}button{display:block;width:92%;margin:16px auto;padding:16px;border:0;border-radius:16px;background:#5b8db8;color:#fff;font-size:18px}</style></head>
+<body>
+<div class="top"><div class="ava">😎</div><h2 id="nm"></h2><div id="id"></div><div>⭐ المستوى 1 &nbsp; ❤️ 0 &nbsp; 👥 0</div></div>
+<div class="vip"><span>👑 اشتراك VIP الماسي</span><span>اشترك ›</span></div>
+<div class="grid" id="g"></div>
+<div class="list">
+<div onclick="soon()"><span>👥 ضيوفي</span><span>›</span></div>
+<div onclick="soon()"><span>🏠 النادي</span><span>›</span></div>
+<div onclick="soon()"><span>⚙️ الإعدادات</span><span>›</span></div>
+</div>
+<button onclick="location.href='rooms.html'">رجوع للغرف</button>
+<script>
+if(!localStorage.name)location.href='login.html';
+nm.textContent=localStorage.name;
+if(!localStorage.uid)localStorage.uid=Math.floor(10000000+Math.random()*89999999);
+id.textContent='ID: '+localStorage.uid;
+let items=[['🏆','تقييماتي'],['🎒','المخزون'],['🎉','الأحداث'],['🎁','صندوق الكنز'],['🐶','الحيوانات'],['🛍️','المتجر'],['💍','العلاقات'],['🧭','المرشد']];
+items.forEach(x=>{let d=document.createElement('div');d.className='it';d.innerHTML='<div>'+x[0]+'</div>'+x[1];d.onclick=soon;g.appendChild(d);});
+function soon(){alert('قريباً إن شاء الله');}
+</script></body></html>
