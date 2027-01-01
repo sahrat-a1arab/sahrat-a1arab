@@ -210,3 +210,22 @@ pages[items[0]]='<p>رصيدك: 🪙 <span id="bal">'+coins+'</span> عملة</p
 +'<button onclick="if(!method){alert(\'اختر طريقة الشحن أولاً\')}else{charge()}" style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">💳 اشحن الآن</button>';
 showMenu();
 </script>
+<script>
+var oldOpen=openItem;
+openItem=function(i){
+if(i>0){oldOpen(i);return}
+var methods=["آسياسيل","زين","كورك","زين كاش","آسيا حوالة","كي كارد"];
+p.innerHTML="<h2>💳 شحن عملات</h2>"
++"<p>رصيدك: 🪙 "+coins+" عملة</p><p>1️⃣ اختر طريقة الشحن:</p>"
++methods.map(function(m){return '<button onclick="pickMethod(\''+m+'\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#6c4cf1;color:#fff;font-size:16px">'+m+"</button>"}).join("")
++'<p>الطريقة المختارة: <b id="mname">ما اخترت بعد</b></p><p>2️⃣ اختر الباقة:</p>'
++'<button onclick="pick(1000,1000)" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#4caf50;color:#fff;font-size:17px">🪙 1000 عملة = 1000 دينار</button>'
++'<button onclick="pick(5000,5000)" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#388e3c;color:#fff;font-size:17px">🪙 5000 عملة = 5000 دينار</button>'
++'<button onclick="pick(10000,10000)" style="width:100%;padding:14px;margin-bottom:14px;border:0;border-radius:12px;background:#1b5e20;color:#fff;font-size:17px">🪙 10000 عملة = 10000 دينار</button>'
++'<p>3️⃣ دخل كود الكارت أو رقم العملية:</p>'
++'<input id="code" type="number" placeholder="كود الكارت / رقم العملية" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;font-size:17px;box-sizing:border-box">'
++'<button onclick="charge()" style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">💳 اشحن الآن</button>'
++'<button onclick="showMenu()" style="width:100%;padding:15px;margin-top:12px;border:0;border-radius:14px;background:#333341;color:#fff;font-size:17px">⬅ رجوع للقائمة</button>';
+};
+showMenu();
+</script>
