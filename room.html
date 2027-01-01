@@ -1,63 +1,29 @@
-<html dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{margin:0;font-family:sans-serif;color:#fff;background:linear-gradient(#7ec8f7,#dff6ff 55%,#a8dcff);min-height:100vh}
-.top{display:flex;justify-content:space-between;padding:10px;gap:6px}
-.pill{background:#0008;border:1px solid #fff8;border-radius:30px;padding:7px 13px;font-weight:bold;color:#fff;text-decoration:none}
-.plus{background:#ffb400;border:0;border-radius:50%;width:26px;height:26px;font-weight:bold}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px;text-align:center}
-.av{width:62px;height:62px;margin:auto;border-radius:50%;background:#fff7;border:3px solid #ffd700;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 14px #ffd700}
-.seat span{font-size:12px;text-shadow:0 1px 3px #000}
-#c{height:24vh;overflow:auto;margin:8px;background:#0005;border-radius:16px;padding:10px}
-.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:10px;background:#0007}
-.bar input{flex:1;border-radius:25px;border:0;padding:12px}
-.bar button{border:0;border-radius:25px;padding:10px 13px;font-size:17px}
-.panel{display:none;position:fixed;inset:0;background:#0b2a4af2;padding:16px;z-index:9}
-.user{background:#fff2;border-radius:16px;padding:14px;margin:8px 0;font-size:18px}
-#dmc{height:55vh;overflow:auto;background:#0005;border-radius:16px;padding:10px;margin:10px 0}
-#gifts{display:none;position:fixed;bottom:70px;left:8px;right:8px;background:#102a4add;border-radius:18px;padding:12px;text-align:center;z-index:8}
-#gifts button{background:#fff2;color:#fff;border:1px solid #fff5;border-radius:14px;padding:10px;margin:4px}
-.box button{display:block;width:100%;margin:8px 0;padding:14px;border-radius:14px;border:0;background:#ffb400;font-weight:bold;font-size:16px}
-</style></head><body>
-<div class="top"><a class="pill" href="rooms.html">⬅ خروج</a>
-<button class="pill" onclick="dm.style.display='block'">💌 خاص</button>
-<div class="pill">🪙 <b id="pts"></b> <button class="plus" onclick="charge.style.display='block'">+</button></div></div>
-<h3 id="t" style="text-align:center;margin:0;text-shadow:0 1px 4px #000">الغرفة</h3>
-<div class="seats" id="seats"></div><div id="c"><p>👋 أهلاً بيك بالغرفة</p></div>
-<div id="gifts"></div>
-<div class="panel" id="charge"><div class="box"><h3>🪙 شحن نقاط</h3>
-<button onclick="alert('حوّل زين كاش وادز الوصل واتساب')">1000 نقطة = 1000 دينار</button>
-<button onclick="alert('حوّل زين كاش وادز الوصل واتساب')">5500 نقطة = 5000 دينار</button>
-<button onclick="alert('حوّل زين كاش وادز الوصل واتساب')">12000 نقطة = 10000 دينار</button>
-<button style="background:#fff" onclick="charge.style.display='none'">إغلاق</button></div></div>
-<div class="panel" id="dm"><button class="pill" onclick="dm.style.display='none'">⬅ رجوع</button>
-<h3>💌 الرسائل الخاصة</h3><div id="users"></div>
-<div id="chat" style="display:none"><h4 id="who"></h4><div id="dmc"></div>
-<div style="display:flex;gap:6px"><input id="dmm" placeholder="اكتب رسالة خاصة..." style="flex:1;border-radius:25px;border:0;padding:12px">
-<button onclick="sendDm()" style="border-radius:25px;border:0;padding:10px 16px">إرسال</button></div></div></div>
-<div class="bar"><button onclick="mic()">🎤</button><input id="m" placeholder="اكتب رسالة...">
-<button onclick="send()">إرسال</button>
-<button onclick="gifts.style.display=gifts.style.display=='block'?'none':'block'">🎁</button></div>
+<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;font-family:sans-serif;background:linear-gradient(#8fd3f4,#eaf7ff);text-align:center}header{position:sticky;top:0;background:#5b8db8;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}header b{font-size:20px}header button{background:#c0392b;color:#fff;border:0;padding:9px 16px;border-radius:12px;font-size:16px}.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px}.seat{width:72px;height:72px;margin:auto;border-radius:50%;background:#fff;border:4px solid gold;font-size:32px;display:flex;align-items:center;justify-content:center}.lbl{font-size:14px;margin-top:4px}#chat{background:#9db3c0;margin:10px;border-radius:18px;padding:16px;min-height:180px;text-align:right;font-size:18px}#chat div{margin:10px 0}.bar{position:fixed;bottom:0;left:0;right:0;background:#5b7a8c;padding:10px;display:flex;gap:8px}.bar input{flex:1;padding:13px;border:0;border-radius:25px;font-size:17px}.bar button{border:0;border-radius:25px;padding:0 18px;font-size:17px;background:#fff}</style></head>
+<body>
+<header><button onclick="location.href='rooms.html'">خروج</button><b id="title"></b><span id="me"></span></header>
+<div class="seats" id="seats"></div>
+<div id="chat"><div>👋 أهلاً بيك بالغرفة</div></div>
+<div style="height:90px"></div>
+<div class="bar"><button onclick="gift()">🎁</button><button onclick="send()">إرسال</button><input id="msg" placeholder="اكتب رسالة..."><button onclick="mic()">🎤</button></div>
 <script>
-t.textContent=new URLSearchParams(location.search).get('n')||'الغرفة';
-let p=+localStorage.pts||1000;function show(){pts.textContent=p;localStorage.pts=p}show();
-let names=['المالك 👑','مايك 2','مايك 3','مايك 4','مايك 5','مايك 6','مايك 7','مايك 8'];
-seats.innerHTML=names.map((n,i)=>`<div class="seat" onclick="take(this,${i})"><div class="av">${i?'➕':'😎'}</div><span>${n}</span></div>`).join('');
-function take(e,i){if(!i)return;let a=e.querySelector('.av'),s=e.querySelector('span');
-if(e.dataset.me){delete e.dataset.me;a.textContent='➕';s.textContent='مايك '+(i+1);add('⬇️ نزلت من المايك')}
-else{document.querySelectorAll('.seat').forEach((x,j)=>{if(j){delete x.dataset.me;x.querySelector('.av').textContent='➕';x.querySelector('span').textContent='مايك '+(j+1)}});
-e.dataset.me=1;a.textContent='🎤';s.textContent='انت';add('🎤 صعدت على المايك')}}
-function add(x){c.innerHTML+='<p>'+x+'</p>';c.scrollTop=99999}
-function send(){if(m.value){add('💬 '+m.value);m.value=''}}
-let G=[['🌹 وردة',10],['❤️ قلب',50],['🎁 هدية',100],['💎 ألماس',200],['👑 تاج',500],['🚗 سيارة',1000]];
-gifts.innerHTML=G.map(g=>`<button onclick="gift('${g[0]}',${g[1]})">${g[0]}<br>🪙 ${g[1]}</button>`).join('');
-function gift(g,cost){if(p<cost)return alert('نقاطك ما تكفي، اشحن من +');p-=cost;show();add('🎁 دزيت '+g);gifts.style.display='none'}
-let U=['😎 أحمد','🌸 سارة','🦁 علي','⭐ نور'],cur='';
-users.innerHTML=U.map(u=>`<div class="user" onclick="openDm('${u}')">${u} <small style="float:left">💌</small></div>`).join('');
-function openDm(u){cur=u;who.textContent='محادثة خاصة مع '+u;chat.style.display='block';
-dmc.innerHTML=localStorage['dm_'+u]||'<p>ابدأ المحادثة 👋</p>'}
-function sendDm(){if(!dmm.value)return;dmc.innerHTML+='<p style="text-align:left">💬 '+dmm.value+'</p>';dmm.value='';
-localStorage['dm_'+cur]=dmc.innerHTML;setTimeout(()=>{dmc.innerHTML+='<p>'+cur+': هلا 👋</p>';
-localStorage['dm_'+cur]=dmc.innerHTML;dmc.scrollTop=99999},900);dmc.scrollTop=99999}
-function mic(){let r=new webkitSpeechRecognition();r.lang='ar-IQ';r.onresult=e=>{m.value=e.results[0][0].transcript;send()};r.start()}
+if(!localStorage.name)location.href='login.html';
+title.textContent=localStorage.room||'الغرفة';
+me.textContent=localStorage.name;
+let mySeat=-1;
+for(let i=0;i<8;i++){
+ let d=document.createElement('div');
+ d.innerHTML='<div class="seat" id="s'+i+'">'+(i==0?'😎':'+')+'</div><div class="lbl" id="l'+i+'">'+(i==0?'👑 المالك':'مايك '+(i+1))+'</div>';
+ if(i>0)d.onclick=()=>take(i);
+ seats.appendChild(d);
+}
+function add(t){chat.innerHTML+='<div>'+t+'</div>';window.scrollTo(0,document.body.scrollHeight);}
+function take(i){
+ if(mySeat==i){document.getElementById('s'+i).textContent='+';document.getElementById('l'+i).textContent='مايك '+(i+1);mySeat=-1;add('⬇️ نزلت من المايك');return;}
+ if(mySeat>0){document.getElementById('s'+mySeat).textContent='+';document.getElementById('l'+mySeat).textContent='مايك '+(mySeat+1);}
+ mySeat=i;document.getElementById('s'+i).textContent='🎤';document.getElementById('l'+i).textContent=localStorage.name;add('🎤 صعدت على المايك');
+}
+function send(){if(!msg.value.trim())return;add('💬 '+localStorage.name+': '+msg.value);msg.value='';}
+function gift(){add('🎁 '+localStorage.name+' أرسل وردة 🌹');}
+function mic(){add(mySeat>0?'🎤 المايك شغال (الصوت الحقيقي نضيفه بعدين)':'اصعد على مقعد + أول');}
 </script></body></html>
