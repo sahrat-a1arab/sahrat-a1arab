@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سهرات العرب</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+.card{background:#1e1e1e;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#25d366;border:0;border-radius:12px;padding:14px;width:100%;font-size:17px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #444;background:#000;color:#fff;font-size:17px;margin:10px 0}
+.addr{direction:ltr;word-break:break-all;background:#000;padding:12px;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>🌙 سهرات العرب</h1>
+<h2>الاشتراك الشهري 👑</h2>
+
+<div class="card">
+<h3>كي كارد</h3>
+<p>امسح رمز QR الخاص بالدفع، وبعدها ارسل صورة الوصل للإدارة.</p>
+</div>
+
+<div class="card">
+<h3>رصيد زين</h3>
+<p>كارت شحن زين بقيمة 12 ألف</p>
+<input id="card" inputmode="numeric" placeholder="ادخل رقم الكارت">
+<button onclick="sendCard()">ارسال طلب التفعيل</button>
+<p id="msg"></p>
+</div>
+
+<div class="card">
+<h3>USDT</h3>
+<p>7 USDT للشهر، الشبكة TRC20 فقط ⚠️</p>
+<p class="addr" id="addr">TAQchL8BumUFNAt9wH6b2GPdexBSn5kSL8</p>
+<button onclick="copyAddr()">نسخ العنوان</button>
+</div>
+
+<script>
+function sendCard(){
+  const code=document.getElementById('card').value.trim();
+  document.getElementById('msg').textContent =
+    code.length<10 ? 'رقم الكارت غير صحيح' :
+    'وصل طلبك ✅ التفعيل بعد التأكد من الكارت';
+}
+function copyAddr(){
+  navigator.clipboard.writeText(document.getElementById('addr').textContent);
+  alert('تم النسخ ✅');
+}
+</script>
+</body>
+</html>
