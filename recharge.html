@@ -46,3 +46,4 @@ alert('تم نسخ العنوان ✅');
 <script>var o=document.getElementById('receipt');var n=document.createElement('input');n.type='file';n.accept='image/*';o.parentNode.replaceChild(n,o);n.id='receipt';n.onchange=function(){if(n.files[0])document.getElementById('status').innerText='تم اختيار: '+n.files[0].name;};</script>
 <script>document.getElementById('receipt').removeAttribute('accept');</script>
 <script>var i=document.getElementById('receipt');i.setAttribute('capture','environment');i.onchange=function(){alert(i.files[0]?i.files[0].name:'no file')};</script>
+<script>var i=document.getElementById('receipt');i.accept='image/*';i.setAttribute('capture','environment');</script>
