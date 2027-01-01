@@ -159,3 +159,21 @@ pages["🎁 صندوق الكنز"]='<p>رصيدك: 🪙 <span id="bal">'+coins+
 +'<button onclick="chest()" style="width:100%;padding:16px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">🎁 افتح الصندوق</button>';
 upd();showMenu();
 </script>
+<script>
+var amt=0;
+function pick(a,price){amt=a;alert("اخترت "+a+" عملة بسعر "+price+" دينار، هسه دخل كود الكارت")}
+function charge(){
+var code=document.getElementById("code").value.trim();
+if(!amt){alert("اختر باقة أولاً");return}
+if(code.length<10){alert("كود الكارت غير صحيح ❌");return}
+coins+=amt;upd();alert("تم الشحن ✅ انضافت "+amt+" عملة، رصيدك صار "+coins);amt=0;
+}
+items.push("💳 شحن عملات");
+pages["💳 شحن عملات"]='<p>رصيدك: 🪙 <span id="bal">'+coins+'</span> عملة</p>'
++'<button onclick="pick(1000,1000)" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#4caf50;color:#fff;font-size:17px">🪙 1000 عملة = 1000 دينار</button>'
++'<button onclick="pick(5000,5000)" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#388e3c;color:#fff;font-size:17px">🪙 5000 عملة = 5000 دينار</button>'
++'<button onclick="pick(10000,10000)" style="width:100%;padding:14px;margin-bottom:14px;border:0;border-radius:12px;background:#1b5e20;color:#fff;font-size:17px">🪙 10000 عملة = 10000 دينار</button>'
++'<input id="code" type="number" placeholder="دخل كود كارت الشحن" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;font-size:17px;box-sizing:border-box">'
++'<button onclick="charge()" style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">💳 اشحن الآن</button>';
+showMenu();
+</script>
