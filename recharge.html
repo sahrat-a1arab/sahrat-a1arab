@@ -49,3 +49,4 @@ alert('تم نسخ العنوان ✅');
 <script>var i=document.getElementById('receipt');i.accept='image/*';i.setAttribute('capture','environment');</script>
 <script>document.getElementById('receipt').removeAttribute('capture');</script>
 <script>var i=document.getElementById('receipt');i.onchange=function(){document.getElementById('status').textContent='تم اختيار الوصل ✅'};</script>
+<script>document.querySelectorAll('button').forEach(function(b){b.disabled=false;b.style.pointerEvents='auto'});</script>
