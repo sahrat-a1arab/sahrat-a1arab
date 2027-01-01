@@ -44,3 +44,4 @@ alert('تم نسخ العنوان ✅');
 <script>document.querySelectorAll('button').forEach(b=>{if(b.innerText.includes('إرسال'))b.onclick=uploadReceipt});</script></body>
 <script>let r=document.getElementById('receipt');r.removeAttribute('accept');r.onchange=function(){document.getElementById('upStatus').innerText=r.files[0]?'تم اختيار: '+r.files[0].name:'ما انختار ملف'};</script></html>
 <script>var o=document.getElementById('receipt');var n=document.createElement('input');n.type='file';n.accept='image/*';o.parentNode.replaceChild(n,o);n.id='receipt';n.onchange=function(){if(n.files[0])document.getElementById('status').innerText='تم اختيار: '+n.files[0].name;};</script>
+<script>document.getElementById('receipt').removeAttribute('accept');</script>
