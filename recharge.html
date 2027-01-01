@@ -42,4 +42,4 @@ alert('تم نسخ العنوان ✅');
 }
 </script>
 <script>document.querySelectorAll('button').forEach(b=>{if(b.innerText.includes('إرسال'))b.onclick=uploadReceipt});</script></body>
-</html>
+<script>let r=document.getElementById('receipt');r.removeAttribute('accept');r.onchange=function(){document.getElementById('upStatus').innerText=r.files[0]?'تم اختيار: '+r.files[0].name:'ما انختار ملف'};</script></html>
