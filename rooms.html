@@ -1,1 +1,20 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الغرف</title><style>body{background:#0b1026;color:#fff;font-family:sans-serif;text-align:center;padding:20px}a{display:block;background:#1b2347;color:#fff;text-decoration:none;padding:18px;margin:12px;border-radius:14px;font-size:20px}.back{color:#ffd166;background:none;font-size:16px}</style></head><body><a class="back" href="index.html">⬅️ الرئيسية</a><h1>💬 الغرف</h1><a href="room.html?name=الغرفة العامة">🌙 الغرفة العامة</a><a href="room.html?name=سهرة الليل">⭐ سهرة الليل</a><a href="room.html?name=تعارف">🤝 تعارف</a><a href="room.html?name=ألعاب">🎮 ألعاب</a></body></html>
+<html dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:sans-serif;background:#171b2e;color:#fff;padding:18px}
+h1{font-size:34px;margin:10px 0}
+p{color:#ccc}
+.room{background:#262b45;border-radius:20px;padding:20px;margin:14px 0;font-size:20
+      .room small{display:block;color:#aaa;font-size:14px;margin-top:6px}
+.out{width:100%;padding:16px;margin-top:20px;border:0;border-radius:35px;background:#e53935;color:#fff;font-size:18px;font-weight:bold}
+</style></head><body>
+<h1>🎤 سهرة العرب</h1>
+<p id="hi"></p> <div class="room" onclick="go('الغرفة العامة')">🌍 الغرفة العامة<small>دردشة للجميع</small></div>
+<div class="room" onclick="go('غرفة العراق')">🇮🇶 غرفة العراق<small>أهل العراق</small></div>
+<div class="room" onclick="go('غرفة الطرب')">🎵 غرفة الطرب<small>غناء وطرب</small></div>
+<div class="room" onclick="go('غرفة VIP')">👑 غرفة VIP<small>للمميزين</small></div><button class="out" onclick="logout()">🚪 تسجيل الخروج من الحساب</button>
+<script>
+hi.textContent='أهلاً '+(localStorage.name||'ضيف')+' 👋 اختر غرفة:';
+function go(r){localStorage.room=r;location.href='room.html'}
+function logout(){if(confirm('تسجل خروج؟')){localStorage.removeItem('name');localStorage.removeItem('contact');location.href='login.html'}}
+</script></body></html>
