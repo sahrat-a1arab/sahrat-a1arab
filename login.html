@@ -2,4 +2,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{margin:0;font-family:sans-serif;background:#171b2e;color:#fff;text-align:center}
-.hero{height:58vh;background:linear-gradient
+.hero{height:58vh;background:linear-gradient(160deg,#ff9ecb,#b06ab3 55%,#5b3a8e);position:relative;border-radius:0 0 40px 40px}
+.lang{position:absolute;top:14px;left:14px;background:#0009;padding:9px 18px;border-radius:25px;font-weight:bold}
+.logo{position:absolute;bottom:18px;left:0;right:0;font-size:58px;font-weight:900;color:#ffd400;text-shadow:3px 3px 0 #e07b00,6px 6px 0 #0006;line-height:1.1}
+.face{font-size:110px;padding-top:55px}
+.wrap{padding:22px 18px}
+.terms{font-size:14px;color:#ccc;margin-bottom:18px}
+.terms b{color:#fff;text-decoration:underline}
+button{display:block;width:100%;padding:16px;margin:12px 0;border-radius:35px;border:1px solid #ffffff33;background:#262b45;color:#fff;font-size:17px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:15px;margin:7px 0;border-radius:25px;border:0;font-size:16px}
+#form{display:none}
+.go{background:#7c4dff}
+</style></head><body>
+<div class="hero"><div class="lang">🇮🇶 AR</div><div class="face">🎤💃</div>
+<div class="logo">سهرة<br>العرب</div></div>
+<div class="wrap">
+<label class="terms"><input type="checkbox" id="ok" checked style="width:auto">
+أوافق على <b>شروط الاستخدام</b> و <b>سياسة الخصوصية</b></label>
+<button onclick="google()">🌐 تسجيل الدخول باستخدام Google</button>
+<button onclick="form.style.display='block'">✉️ تسجيل الدخول عبر البريد أو الهاتف</button>
+<div id="form">
+<input id="name" placeholder="اسمك">
+<input id="contact" placeholder="رقم الهاتف أو البريد الإلكتروني">
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button class="go" onclick="login()">دخول</button></div>
+<button onclick="guest()">👤 المتابعة كضيف</button>
+</div>
+<script>
+function check(){if(!ok.checked){alert('وافق على الشروط أولاً');return false}return true}
+function enter(n){localStorage.name=n;location.href='rooms.html'}
+function google(){if(check())alert('تسجيل Google الحقيقي نربطه بعدين، هسه ادخل كضيف')}
+function login(){if(!check())return;if(!name.value||!contact.value||!pass.value)return alert('املأ كل الحقول');
+localStorage.contact=contact.value;enter(name.value)}
+function guest(){if(!check())return;let n=prompt('اكتب اسمك');if(n)enter(n)}
+</script></body></html>
