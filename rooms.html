@@ -1,13 +1,14 @@
 <!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;font-family:sans-serif;background:#14182e;color:#fff;text-align:center}h1{margin:40px 0 5px}button{display:block;width:90%;margin:12px auto;padding:20px;border:0;border-radius:18px;font-size:19px;background:#232947;color:#fff}.out{background:#7c2d3e;padding:13px}</style></head>
+<style>body{margin:0;font-family:sans-serif;background:#14182e;color:#fff;text-align:center}h1{margin:40px 0 5px}button{display:block;width:90%;margin:12px auto;padding:20px;border:0;border-radius:18px;font-size:19px;background:#232947;color:#fff}.prof{background:#7b5ea7}.out{background:#7c2d3e;padding:13px}</style></head>
 <body><h1>🎤 سهرة العرب</h1><p id="hi"></p>
 <button onclick="room('غرفة العراق')">🇮🇶 غرفة العراق</button>
 <button onclick="room('غرفة الطرب')">🎵 غرفة الطرب</button>
 <button onclick="room('غرفة VIP')">👑 غرفة VIP</button>
+<button class="prof" onclick="location.href='profile.html'">😎 حسابي</button>
 <button class="out" onclick="out()">تسجيل الخروج</button>
 <script>
 if(!localStorage.name)location.href='login.html';
 hi.textContent='أهلاً '+localStorage.name;
 function room(r){localStorage.room=r;location.href='room.html';}
 function out(){localStorage.clear();location.href='login.html';}
-</script></body></html>.
+</script></body></html>
