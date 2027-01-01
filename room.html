@@ -103,10 +103,11 @@ document.body.appendChild(b);
 p.querySelector("#closeP").onclick=function(){p.style.display="none"};
 </script>
 <script>var b2=document.createElement("button");b2.textContent="👤 حسابي";b2.style.cssText="position:fixed;top:70px;left:14px;z-index:99999;padding:11px 16px;border:0;border-radius:24px;background:#ff2e88;color:#fff;font-size:16px";b2.onclick=function(){p.style.display="block"};document.body.appendChild(b2)</script>
-=
+
 <script>b.style.display="none";b2.textContent="⋮";b2.style.cssText="position:fixed;top:10px;right:8px;z-index:99999;padding:4px 12px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:28px;font-weight:bold"</script>
 <script>
 var items=["⭐ التقييمات","💎 الاشتراك الماسي","👑 VIP","👜 المخزون","⭐ الأحداث","🎁 صندوق الكنز","🐾 الحيوانات الأليفة","📦 متجر ريترو","🌶️ موعد الأحلام","💋 علاقاتي","🎓 المرشد","👁️ الضيوف 567","🛡️ النادي"];
 p.innerHTML=items.map(function(x){return '<div onclick="alert(\''+x+'\')" style="background:#333341;border-radius:16px;padding:17px;margin-bottom:12px;font-size:18px;cursor:pointer">'+x+'</div>'}).join("")
 +'<button onclick="p.style.display=\'none\'" style="width:100%;padding:15px;border:0;border-radius:14px;background:#6c4cf1;color:#fff;font-size:17px">رجوع للغرفة</button>';
 </script>
+<script>window.alert=_a2</script>
