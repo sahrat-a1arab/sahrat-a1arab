@@ -1,20 +1,32 @@
 <html dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{margin:0;font-family:sans-serif;background:#171b2e;color:#fff;padding:18px}
+body{margin:0;font-family:sans-serif;background:#171a2e;color:#fff;text-align:center;padding:20px}
 h1{font-size:34px;margin:10px 0}
 p{color:#ccc}
-.room{background:#262b45;border-radius:20px;padding:20px;margin:14px 0;font-size:20
-      .room small{display:block;color:#aaa;font-size:14px;margin-top:6px}
-.out{width:100%;padding:16px;margin-top:20px;border:0;border-radius:35px;background:#e53935;color:#fff;font-size:18px;font-weight:bold}
+.room{background:#262b45;border-radius:20px;padding:20px;margin:12px 0;font-size:22px;cursor:pointer}
+.room small{display:block;color:#aaa;font-size:14px;margin-top:6px}
+.out{width:100%;padding:16px;margin-top:20px;border:0;border-radius:16px;font-size:18px;cursor:pointer}
+#login{background:#fff;color:#111}
+#logout{background:#e53935;color:#fff;display:none}
 </style></head><body>
 <h1>🎤 سهرة العرب</h1>
-<p id="hi"></p> <div class="room" onclick="go('الغرفة العامة')">🌍 الغرفة العامة<small>دردشة للجميع</small></div>
-<div class="room" onclick="go('غرفة العراق')">🇮🇶 غرفة العراق<small>أهل العراق</small></div>
-<div class="room" onclick="go('غرفة الطرب')">🎵 غرفة الطرب<small>غناء وطرب</small></div>
-<div class="room" onclick="go('غرفة VIP')">👑 غرفة VIP<small>للمميزين</small></div><button class="out" onclick="logout()">🚪 تسجيل الخروج من الحساب</button>
-<script>
-hi.textContent='أهلاً '+(localStorage.name||'ضيف')+' 👋 اختر غرفة:';
-function go(r){localStorage.room=r;location.href='room.html'}
-function logout(){if(confirm('تسجل خروج؟')){localStorage.removeItem('name');localStorage.removeItem('contact');location.href='login.html'}}
+<p id="hi">سجّل دخولك بجوجل حتى تدخل الغرف</p>
+<button class="out" id="login">تسجيل الدخول بجوجل</button>
+<div class="room" onclick="go('غرفة العراق')">🇮🇶 غرفة العراق<small>اضغط للدخول</small></div>
+<div class="room" onclick="go('غرفة الطرب')">🎵 غرفة الطرب<small>اضغط للدخول</small></div>
+<div class="room" onclick="go('غرفة VIP')">👑 غرفة VIP<small>اضغط للدخول</small></div>
+<button class="out" id="logout">تسجيل خروج</button>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",storageBucket:"taaruf-a1am.firebasestorage.app",messagingSenderId:"21409512133",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"};
+const auth=getAuth(initializeApp(firebaseConfig));
+login.onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
+logout.onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+ if(u){localStorage.name=u.displayName||u.email;hi.textContent='أهلاً '+localStorage.name;login.style.display='none';logout.style.display='block';}
+ else{hi.textContent='سجّل دخولك بجوجل حتى تدخل الغرف';login.style.display='block';logout.style.display='none';}
+});
+window.go=r=>{if(!auth.currentUser){alert('سجّل دخولك بجوجل أولاً');return;}localStorage.room=r;location.href='room.html';};
 </script></body></html>
