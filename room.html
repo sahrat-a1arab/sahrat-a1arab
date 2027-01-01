@@ -138,3 +138,24 @@ p.innerHTML='<h2 style="color:#fff">'+t+'</h2><div style="background:#333341;bor
 }
 showMenu();
 </script>
+<script>
+var coins=+(localStorage.getItem("coins")||2000);
+var badge=document.createElement("div");
+badge.style.cssText="position:fixed;top:12px;left:12px;z-index:99999;background:#333341;color:#ffd54f;padding:8px 14px;border-radius:20px;font-size:16px;font-weight:bold";
+document.body.appendChild(badge);
+function upd(){badge.textContent="🪙 "+coins;localStorage.setItem("coins",coins);var b=document.getElementById("bal");if(b)b.textContent=coins}
+function sub(price,name){
+if(coins<price){alert("رصيدك ما يكفي ❌ تحتاج "+price+" عملة");return}
+coins-=price;upd();alert("تم اشتراك "+name+" 💎 باقي رصيدك "+coins+" عملة");
+}
+function chest(){
+var win=Math.floor(Math.random()*500)+50;coins+=win;upd();alert("ربحت "+win+" عملة 🪙 رصيدك صار "+coins);
+}
+pages["💎 الاشتراك الماسي"]='<p>رصيدك: 🪙 <span id="bal">'+coins+'</span> عملة</p>'
++'<button onclick="sub(500,\'أسبوع\')" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#00bcd4;color:#fff;font-size:17px">💎 أسبوع: 500 عملة</button>'
++'<button onclick="sub(1500,\'شهر\')" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#0097a7;color:#fff;font-size:17px">💎 شهر: 1500 عملة</button>'
++'<button onclick="sub(10000,\'سنة\')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#006064;color:#fff;font-size:17px">💎 سنة: 10000 عملة</button>';
+pages["🎁 صندوق الكنز"]='<p>رصيدك: 🪙 <span id="bal">'+coins+'</span> عملة</p><p>افتح الصندوق واربح عملات!</p>'
++'<button onclick="chest()" style="width:100%;padding:16px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">🎁 افتح الصندوق</button>';
+upd();showMenu();
+</script>
