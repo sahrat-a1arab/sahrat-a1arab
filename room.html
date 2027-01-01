@@ -6,14 +6,10 @@
 <body style="background:#0b1026;color:white;font-family:sans-serif;padding:15px">
 <a href="rooms.html" style="color:#ffd166">⬅️ الغرف</a>
 <h2 id="t">الغرفة</h2>
-<div id="c" style="background:#1b2347;padding:12px;border-radius:12px;height:55vh;overflow:auto">
+<div id="c" style="background:#1b2347;padding:12px;border-radius:12px;height:48vh;overflow:auto">
 <p>👋 أهلاً بيك بالغرفة</p>
 </div>
-<br>
-<input id="m" placeholder="اكتب رسالة..." style="width:68%;padding:13px;border-radius:10px;border:0">
-<button onclick="c.innerHTML+='<p>💬 '+m.value+'</p>';m.value=''" style="padding:13px;border-radius:10px;border:0;background:#ffd166">إرسال</button>
-<script>
-t.textContent=new URLSearchParams(location.search).get('name')||'الغرفة'
-</script>
-</body>
-</html>
+<div style="font-size:30px;text-align:center;padding:10px">
+<span onclick="gift('🌹')">🌹</span>
+<span onclick="gift('🎁')">🎁</span>
+<span onclick="gift('❤️
