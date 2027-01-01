@@ -229,3 +229,32 @@ p.innerHTML="<h2>💳 شحن عملات</h2>"
 };
 showMenu();
 </script>
+<script>
+var points=+(localStorage.getItem("points")||0),selPts=0;
+pick=function(a,price,pts){amt=a;selPts=pts;alert("اخترت "+a+" عملة + "+pts+" نقطة بسعر "+price+" دينار، دخل كود الكارت")};
+charge=function(){
+var code=document.getElementById("code").value.trim();
+if(!method){alert("اختر طريقة الشحن أولاً");return}
+if(!amt){alert("اختر باقة أولاً");return}
+if(code.length<10){alert("كود الكارت غير صحيح ❌");return}
+coins+=amt;points+=selPts;localStorage.setItem("points",points);upd();
+alert("تم الشحن ✅ انضافت "+amt+" عملة و "+selPts+" نقطة\nرصيدك: "+coins+" عملة | نقاطك: "+points);
+amt=0;selPts=0;openItem(0);
+};
+var packs=[[1000,1000,10],[5500,5000,60],[12000,10000,130],[32500,25000,350],[70000,50000,750],[150000,100000,1600]];
+var prevOpen=openItem;
+openItem=function(i){
+if(i>0){prevOpen(i);return}
+var methods=["آسياسيل","زين","كورك","زين كاش","آسيا حوالة","كي كارد"];
+p.innerHTML="<h2>💳 شحن عملات</h2>"
++"<p>رصيدك: 🪙 "+coins+" عملة | ⭐ نقاطك: "+points+"</p><p>1️⃣ اختر طريقة الشحن:</p>"
++methods.map(function(m){return '<button onclick="pickMethod(\''+m+'\')" style="width:48%;padding:13px;margin:1%;border:0;border-radius:12px;background:#6c4cf1;color:#fff;font-size:16px">'+m+"</button>"}).join("")
++'<p>الطريقة المختارة: <b id="mname">'+(method||"ما اخترت بعد")+'</b></p><p>2️⃣ اختر الباقة:</p>'
++packs.map(function(k){return '<button onclick="pick('+k[0]+","+k[1]+","+k[2]+')" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;background:#2e7d32;color:#fff;font-size:16px">🪙 '+k[0]+" عملة + ⭐ "+k[2]+" نقطة = "+k[1]+" دينار</button>"}).join("")
++'<p>3️⃣ دخل كود الكارت أو رقم العملية:</p>'
++'<input id="code" type="number" placeholder="كود الكارت / رقم العملية" style="width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:12px;font-size:17px;box-sizing:border-box">'
++'<button onclick="charge()" style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9800;color:#fff;font-size:18px">💳 اشحن الآن</button>'
++'<button onclick="showMenu()" style="width:100%;padding:15px;margin-top:12px;border:0;border-radius:14px;background:#333341;color:#fff;font-size:17px">⬅ رجوع للقائمة</button>';
+};
+showMenu();
+</script>
