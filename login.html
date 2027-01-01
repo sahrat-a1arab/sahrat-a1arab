@@ -17,21 +17,4 @@ input{padding:15px;margin:6px 0;border:0;border-radius:14px;font-size:16px}
 <div class="hero"><div class="logo">سهرة<br>العرب</div></div>
 <div class="wrap">
 <label><input type="checkbox" id="ok"> أوافق على شروط الاستخدام وسياسة الخصوصية</label>
-<button onclick="gLogin()">🌐 الدخول باستخدام Google</button>
-<button onclick="document.getElementById('form').style.display='block'">الدخول بالبريد الإلكتروني</button>
-<div id="form">
-<input class="txt" id="nm" placeholder="اسمك">
-<input class="txt" id="ct" placeholder="البريد الإلكتروني">
-<input class="txt" id="ps" type="password" placeholder="كلمة المرور">
-<button class="go" onclick="eLogin()">دخول</button>
-<button onclick="guest()">👤 المتابعة كضيف</button>
-</div></div>
-<script>
-window.onerror=function(m){alert('خطأ: '+m);};
-function check(){if(!document.getElementById('ok').checked){alert('أولاً وافق على الشروط');return false;}return true;}
-function enter(n){localStorage.name=n;location.href='rooms.html';}
-function gLogin(){alert('الزر اشتغل، Firebase: '+typeof firebase);if(!check())return;try{firebase.initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",storageBucket:"taaruf-a1am.firebasestorage.app",messagingSenderId:"21409512133",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"});}catch(e){}firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(function(e){alert(e.code+' '+e.message);});}
-function eLogin(){if(!check())return;var n=document.getElementById('nm').value;if(!n)return alert('اكتب اسمك');enter(n);}
-function guest(){if(check())enter('ضيف'+Math.floor(Math.random()*9000+1000));}
-try{firebase.initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",storageBucket:"taaruf-a1am.firebasestorage.app",messagingSenderId:"21409512133",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"});firebase.auth().getRedirectResult().then(function(r){if(r&&r.user)enter(r.user.displayName||r.user.email);}).catch(function(e){alert(e.code+' '+e.message);});}catch(e){alert('تهيئة: '+e.message);}
-</script></body></html>
+<button onclick="gLogin()">🌐 الدخول باستخدام Google</button
