@@ -30,7 +30,8 @@ input{padding:15px;margin:6px 0;border:0;border-radius:14px;font-size:16px}
 firebase.initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",storageBucket:"taaruf-a1am.firebasestorage.app",messagingSenderId:"21409512133",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"});
 function check(){if(!document.getElementById('ok').checked){alert('أولاً وافق على الشروط');return false;}return true;}
 function enter(n){localStorage.name=n;location.href='rooms.html';}
-function gLogin(){if(!check())return;firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(r){enter(r.user.displayName||r.user.email);}).catch(function(e){alert(e.code+' '+e.message);});}
+firebase.auth().getRedirectResult().then(function(r){if(r&&r.user)enter(r.user.displayName||r.user.email);}).catch(function(e){alert(e.code+' '+e.message);});
+function gLogin(){if(!check())return;firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());}
 function eLogin(){if(!check())return;var n=document.getElementById('nm').value;if(!n)return alert('اكتب اسمك');enter(n);}
 function guest(){if(check())enter('ضيف'+Math.floor(Math.random()*9000+1000));}
 </script></body></html>
