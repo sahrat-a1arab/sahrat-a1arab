@@ -1,38 +1,35 @@
 <html dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{margin:0;font-family:sans-serif;background:#171b2e;color:#fff;text-align:center}
-.hero{height:58vh;background:linear-gradient(160deg,#ff9ecb,#b06ab3 55%,#5b3a8e);position:relative;border-radius:0 0 40px 40px}
-.lang{position:absolute;top:14px;left:14px;background:#0009;padding:9px 18px;border-radius:25px;font-weight:bold}
-.logo{position:absolute;bottom:18px;left:0;right:0;font-size:58px;font-weight:900;color:#ffd400;text-shadow:3px 3px 0 #e07b00,6px 6px 0 #0006;line-height:1.1}
-.face{font-size:110px;padding-top:55px}
-.wrap{padding:22px 18px}
-.terms{font-size:14px;color:#ccc;margin-bottom:18px}
-.terms b{color:#fff;text-decoration:underline}
-button{display:block;width:100%;padding:16px;margin:12px 0;border-radius:35px;border:1px solid #ffffff33;background:#262b45;color:#fff;font-size:17px;font-weight:bold}
-input{width:100%;box-sizing:border-box;padding:15px;margin:7px 0;border-radius:25px;border:0;font-size:16px}
+body{margin:0;font-family:sans-serif;background:#171a2e;color:#fff}
+.hero{height:42vh;background:linear-gradient(#7c4dff,#171a2e);display:flex;align-items:center;justify-content:center}
+.logo{font-size:54px;font-weight:bold;text-align:center;line-height:1.2}
+.wrap{padding:20px}
+.terms{display:block;margin:15px 0;color:#ccc}
+button{display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:16px;font-size:18px;background:#262b45;color:#fff}
+input{width:100%;box-sizing:border-box;padding:15px;margin:6px 0;border:0;border-radius:14px;font-size:16px}
 #form{display:none}
 .go{background:#7c4dff}
 </style></head><body>
-<div class="hero"><div class="lang">🇮🇶 AR</div><div class="face">🎤💃</div>
-<div class="logo">سهرة<br>العرب</div></div>
+<div class="hero"><div class="logo">سهرة<br>العرب</div></div>
 <div class="wrap">
-<label class="terms"><input type="checkbox" id="ok" checked style="width:auto">
-أوافق على <b>شروط الاستخدام</b> و <b>سياسة الخصوصية</b></label>
-<button onclick="google()">🌐 تسجيل الدخول باستخدام Google</button>
-<button onclick="form.style.display='block'">✉️ تسجيل الدخول عبر البريد أو الهاتف</button>
+<label class="terms"><input type="checkbox" id="ok"> أوافق على <b>شروط الاستخدام</b> و <b>سياسة الخصوصية</b></label>
+<button onclick="google()">🌐 الدخول باستخدام Google</button>
+<button onclick="form.style.display='block'">الدخول بالبريد الإلكتروني</button>
 <div id="form">
 <input id="name" placeholder="اسمك">
-<input id="contact" placeholder="رقم الهاتف أو البريد الإلكتروني">
+<input id="contact" placeholder="البريد الإلكتروني">
 <input id="pass" type="password" placeholder="كلمة المرور">
-<button class="go" onclick="login()">دخول</button></div>
+<button class="go" onclick="login()">دخول</button>
 <button onclick="guest()">👤 المتابعة كضيف</button>
-</div>
-<script>
-function check(){if(!ok.checked){alert('وافق على الشروط أولاً');return false}return true}
-function enter(n){localStorage.name=n;location.href='rooms.html'}
-function google(){if(check())alert('تسجيل Google الحقيقي نربطه بعدين، هسه ادخل كضيف')}
-function login(){if(!check())return;if(!name.value||!contact.value||!pass.value)return alert('املأ كل الحقول');
-localStorage.contact=contact.value;enter(name.value)}
-function guest(){if(!check())return;let n=prompt('اكتب اسمك');if(n)enter(n)}
+</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const auth=getAuth(initializeApp({apiKey:"AIzaSyAOWO5oGyJYQRwn_rTKzsOl3Y6Vvj8Cc88",authDomain:"taaruf-a1am.firebaseapp.com",projectId:"taaruf-a1am",storageBucket:"taaruf-a1am.firebasestorage.app",messagingSenderId:"21409512133",appId:"1:21409512133:web:20ec1a6000eddf8ea50eac"}));
+function check(){if(!ok.checked){alert('أولاً وافق على الشروط');return false;}return true;}
+function enter(n){localStorage.name=n;location.href='rooms.html';}
+window.google=async()=>{if(!check())return;try{let r=await signInWithPopup(auth,new GoogleAuthProvider());enter(r.user.displayName||r.user.email);}catch(e){alert(e.message);}};
+window.login=()=>{if(!check())return;if(!name.value)return alert('اكتب اسمك');localStorage.contact=contact.value;enter(name.value);};
+window.guest=()=>{if(!check())return;enter('ضيف'+Math.floor(Math.random()*9000+1000));};
 </script></body></html>
