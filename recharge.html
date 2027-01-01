@@ -51,3 +51,4 @@ alert('تم نسخ العنوان ✅');
 <script>var i=document.getElementById('receipt');i.onchange=function(){document.getElementById('status').textContent='تم اختيار الوصل ✅'};</script>
 <script>document.querySelectorAll('button').forEach(function(b){b.disabled=false;b.style.pointerEvents='auto'});</script>
 <script>var f=document.querySelector('input[type=file]');f.id='receipt';f.onchange=function(){document.getElementById('upStatus').innerText='تم اختيار الوصل ✅'};document.querySelectorAll('button').forEach(function(b){if(b.innerText.includes('إرسال'))b.onclick=function(){uploadReceipt()}});</script>
+<script>document.getElementById('upStatus').style.color='#000';document.querySelectorAll('button').forEach(function(b){if(b.innerText.includes('إرسال')){b.type='button';b.onclick=function(e){e.preventDefault();uploadReceipt();return false}}});</script>
