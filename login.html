@@ -14,3 +14,4 @@ function guest(){if(!ok.checked)return alert('وافق على الشروط');ent
 </script></body></html>
 <script>firebase.auth().getRedirectResult().then(function(r){if(r.user)enter(r.user.displayName)}).catch(function(e){alert(e.message)});function g(){if(!document.getElementById("ok").checked)return alert("وافق على الشروط");firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}</script>
 <script>function g(){try{if(!document.getElementById("ok").checked)return alert("وافق على الشروط");alert("بدا تسجيل الدخول، firebase="+typeof firebase);firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(function(e){alert("خطأ: "+e.code+" "+e.message)})}catch(e){alert("خطأ: "+e.message)}}</script>
+<style>button{position:relative!important;z-index:99999!important;pointer-events:auto!important}</style><script>document.addEventListener("click",function(e){alert("ضغطت: "+e.target.tagName+" "+e.target.textContent)},true)</script>
