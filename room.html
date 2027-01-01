@@ -1,19 +1,21 @@
 <html dir="rtl">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
 <body style="background:#0b1026;color:white;font-family:sans-serif;padding:12px">
 <a href="rooms.html" style="color:#ffd166">⬅️ الغرف</a>
 <h2 id="t">الغرفة</h2>
-<div id="c" style="background:#1b2347;padding:10px;border-radius:12px;height:42vh;overflow:auto"><p>👋 أهلاً بيك بالغرفة</p></div>
-<div style="font-size:28px;text-align:center;padding:8px"><span onclick="gift('🌹')">🌹</span> <span onclick="gift('🎁')">🎁</span> <span onclick="gift('❤️')">❤️</span> <span onclick="gift('💎')">💎</span> <span onclick="gift('👑')">👑</span> <span onclick="gift('🚗')">🚗</span></div>
-<input id="m" placeholder="اكتب رسالة..." style="width:50%;padding:12px;border-radius:10px;border:0">
-<button onclick="mic()" style="padding:12px;border-radius:10px;border:0;background:#ff5d8f">🎤</button>
-<button onclick="send()" style="padding:12px;border-radius:10px;border:0;background:#ffd166">إرسال</button>
+<input id="m" placeholder="اكتب رسالة..." style="width:48%;padding:14px;border-radius:10px;border:0;font-size:16px">
+<button onclick="mic()" style="padding:12px;border-radius:10px;border:0;background:#ff5d8f;font-size:18px">🎤</button>
+<button onclick="send()" style="padding:14px;border-radius:10px;border:0;background:#ffd166">إرسال</button>
+<div style="font-size:30px;text-align:center;padding:10px"><span onclick="gift('🌹')">🌹</span> <span onclick="gift('🎁')">🎁</span> <span onclick="gift('💎')">💎</span> <span onclick="gift('👑')">👑</span> <span onclick="gift('🚗')">🚗</span></div>
+<div id="c" style="background:#1b2347;padding:10px;border-radius:12px;height:320px;overflow:auto"><p>👋 أهلاً بيك بالغرفة</p></div>
 <script>
 t.textContent=new URLSearchParams(location.search).get('name')||'الغرفة'
 function add(x){c.innerHTML+='<p>'+x+'</p>';c.scrollTop=99999}
 function send(){if(m.value){add('💬 '+m.value);m.value=''}}
-function gift(g){add('🎁 هدية <span style="font-size:40px">'+g+'</span>')}
+function gift(g){add('🎁 هدية <span style="font-size:42px">'+g+'</span>')}
 function mic(){let r=new webkitSpeechRecognition;r.lang='ar-IQ';add('🎤 تكلّم هسه');r.onresult=e=>{m.value=e.results[0][0].transcript;send()};r.start()}
 </script>
 </body>
