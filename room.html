@@ -387,27 +387,10 @@ show();
 };
 };
 })();
-</script>
-</<script>
-var s2=document.createElement('style');
-s2.textContent='#seats,#seats *{animation:none!important;transition:none!important}';
-document.head.appendChild(s2);
-var n=0;
-var iv=setInterval(function(){
-n++;if(n>20)clearInterval(iv);
-document.querySelectorAll('button,div').forEach(function(e){
-var t=e.textContent.trim();
-if(t.includes('⚙️')&&e.offsetWidth<130&&e.offsetHeight<130)e.style.display='none';
-});
-},500);
-</script>>
-</html>
-الصق هذا بآخر سطر قبل `</body>`، هو يخفي الكتابة والزر ويوقف رجفة المايكات:
-
-<script>
+</script><script>
 var fix=document.createElement('style');
-http://fix.textContent='script,style{display:none!important}#seats,#seats *{animation:none!important;transition:none!important}';
-http://document.head.appendChild(fix);
+fix['textContent']='script,style{display:none!important}#seats,#seats *{animation:none!important;transition:none!important}';
+document['head'].appendChild(fix);
 var n=0;
 var iv=setInterval(function(){
 n++;if(n>20)clearInterval(iv);
@@ -417,3 +400,5 @@ if(t.includes('⚙️')&&e.offsetWidth<130&&e.offsetHeight<130)e.style.display='
 });
 },500);
 </script>
+</body>
+</html>
