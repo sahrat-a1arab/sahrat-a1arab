@@ -102,7 +102,9 @@ document.getElementById("mic").onclick=async()=>{let btn=document.getElementById
 if(!stream){try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert("لازم تسمح بالمايك")}}
 micOn=!micOn;stream.getAudioTracks().forEach(t=>t.enabled=micOn);btn.classList.toggle("live",micOn);btn.textContent=micOn?"🔴":"🎤";me();
 if(micOn)Object.values(peers).forEach(pc=>stream.getTracks().forEach(t=>{if(!pc.getSenders().find(x=>x.track==t))pc.addTrack(t,stream)}))};
-</script><script>var box=document.createElement("div");box.style.cssText="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px";document.body.insertBefore(box,document.getElementById("chat"));draw=function(users){users=users||{};box.innerHTML="";for(var i=0;i<10;i++){var u=null;Object.values(users).forEach(function(x){if(x.seat==i)u=x});var d=document.createElement("div");d.className="seat";d.innerHTML='<div class="ava">'+(u?(u.avatar||"😎"):"➕")+'</div>'+(u?u.name:"فارغ");(function(n){d.onclick=function(){mySeat=n;me()}})(i);box.appendChild(d)}};room.child("users").on("value",function(s){draw(s.val()||{})});draw({});</script></body<script>
+</script><script>var box=document.createElement("div");box.style.cssText="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px";document.body.insertBefore(box,document.getElementById("chat"));draw=function(users){users=users||{};box.innerHTML="";for(var i=0;i<10;i++){var u=null;Object.values(users).forEach(function(x){if(x.seat==i)u=x});var d=document.createElement("div");d.className="seat";d.innerHTML='<div class="ava">'+(u?(u.avatar||"😎"):"➕")+'</div>'+(u?u.name:"فارغ");(function(n){d.onclick=function(){mySeat=n;me()}})(i);box.appendChild(d)}};room.child("users").on("value",function(s){draw(s.val()||{})});draw({});</script></body>
+  <script>
+<script>
 (function(){
 var g=document.createElement('button');
 g.textContent='⚙️';
