@@ -60,7 +60,9 @@ alert(err?'صار خطأ: '+err.message:'✅ تفعلت غرفة '+n+' لمدة 
 });
 },true);
 </script>
-<header><span>سهرات العرب 🎙️</span><button id="profile">✏️ اسمي</button><span id="coins">1000 🪙</span></header>
+<style>
+#seats>*{height:95px!important;box-sizing:border-box;overflow:hidden}
+</style><header><span>سهرات العرب 🎙️</span><button id="profile">✏️ اسمي</button><span id="coins">1000 🪙</span></header>
 <div id="seats"></div><div id="chat"></div><div id="gifts"></div>
 <div id="bar"><button id="mic">🎤</button><input id="inp" placeholder="اكتب رسالة..."><button id="send">إرسال</button></div>
 <div id="box"><div id="card"><h3>اسمك وصورتك</h3><input id="newName" maxlength="20" placeholder="اكتب اسمك"><div id="avas"></div><button id="save">حفظ ✅</button></div></div>
