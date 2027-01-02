@@ -407,3 +407,10 @@ show();
 </script>
 </body>
 </html>
+<script>
+var backBtn=document.createElement('button');
+backBtn.textContent='🏠 الغرف';
+backBtn.style.cssText='position:fixed;top:10px;right:10px;z-index:99999;background:#7b2ff7;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:15px';
+backBtn.onclick=function(){location.href='index.html';};
+document.body.appendChild(backBtn);
+</script>
