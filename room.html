@@ -402,3 +402,18 @@ if(t.includes('⚙️')&&e.offsetWidth<130&&e.offsetHeight<130)e.style.display='
 },500);
 </script>>
 </html>
+الصق هذا بآخر سطر قبل `</body>`، هو يخفي الكتابة والزر ويوقف رجفة المايكات:
+
+<script>
+var fix=document.createElement('style');
+http://fix.textContent='script,style{display:none!important}#seats,#seats *{animation:none!important;transition:none!important}';
+http://document.head.appendChild(fix);
+var n=0;
+var iv=setInterval(function(){
+n++;if(n>20)clearInterval(iv);
+http://document.querySelectorAll('button,div').forEach(function(e){
+var t=e.textContent.trim();
+if(t.includes('⚙️')&&e.offsetWidth<130&&e.offsetHeight<130)e.style.display='none';
+});
+},500);
+</script>
