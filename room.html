@@ -367,7 +367,8 @@ btn.onclick=function(){
   '<div id="vipList"></div>'+
   '<button onclick="this.parentNode.remove()" style="width:90%;padding:12px;margin:8px;border-radius:10px;background:#444;color:#fff">إغلاق</button>';
   document.body.appendChild(p);
-  var db=(typeof room!=='undefined'&&room.root)?room.root:firebase.database().ref();
+  var db=firebase.database().ref();
+  db=firebase.database().ref();
   function show(){
     db.child('vipRooms').once('value',function(s){
     var h='';
