@@ -413,3 +413,12 @@ backBtn.style.cssText='position:fixed;top:10px;right:10px;z-index:99999;backgrou
 backBtn.onclick=function(){location.href='index.html';};
 document.body.appendChild(backBtn);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('الغرف')){
+b.onclick=function(){location.href='room.html';};
+}
+});
+},500);
+</script>
