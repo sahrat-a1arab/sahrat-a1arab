@@ -370,6 +370,26 @@ btn.onclick=function(){
   var db=(typeof room!=='undefined'&&room.root)?room.root:firebase.database().ref();
   function show(){
     db.child('vipRooms').once('value',function(s){
-      var h='<h
-<script>alert('اللوحة')</script>
-<style>#vipBox{z-index:9999999!important;pointer-events:auto!important}</style>
+    var h='';
+s.forEach(function(c){h+='<div>'+c.key+'</div>';});
+document.getElementById('vipList').innerHTML=h||'لا يوجد مشتركين';
+});
+}
+show();
+document.getElementById('vipGo').onclick=function(){
+var n=document.getElementById('vipName').value.trim();
+var d=parseInt(document.getElementById('vipDays').value)||30;
+if(!n){alert('اكتب الاسم');return;}
+db.child('vipRooms').child(n).set({
+days:d,
+until:Date.now()+d*86400000
+},function(e){
+alert(e?'خطأ: '+e.message:'تم تفعيل '+n);
+show();
+});
+};
+};
+})();
+</script>
+</body>
+</html>
