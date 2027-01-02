@@ -1,4 +1,10 @@
 <script>
+setInterval(function(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('غرفة غرفة'))d.textContent=d.textContent.replace('غرفة غرفة','غرفة');
+});
+},500);
+</script><script>
 window.addEventListener('load',function(){
 var n=localStorage.room||localStorage.roomName||localStorage.currentRoom||localStorage.r||'';
 if(!n){for(var i=0;i<localStorage.length;i++){var v=localStorage.getItem(localStorage.key(i));if(v&&v.length<30&&/[؀-ۿ]/.test(v)&&v!=localStorage.name){n=v;break;}}}
