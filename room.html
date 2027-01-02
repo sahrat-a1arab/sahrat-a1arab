@@ -31,7 +31,7 @@ document.body.appendChild(p);
 var db=firebase.database().ref();
 function show(){db.child('vipRooms').once('value',function(s){var h='<h3>المشتركين</h3>',v=s.val()||{};Object.keys(v).forEach(function(k){var left=Math.ceil((v[k].expires-Date.now())/86400000);h+='<div style="background:#222;padding:10px;margin:6px;border-radius:10px">👑 '+k+' - باقي '+left+' يوم</div>';});document.getElementById('vipList').innerHTML=h;});}
 show();
-document.getElementById("vipGo").onclick=function(){=function(){
+document.getElementById("vipGo").onclick=function(){ 
 var n=document.getElementById('vipName').value.trim();
 var d=parseInt(document.getElementById('vipDays').value);
 if(!n||!d){alert('اكتب الاسم والأيام');return;}
