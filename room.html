@@ -408,15 +408,8 @@ show();
 </script>
 <script>
 var st=document.createElement('style');
-st.textContent='#seats>*{height:95px!important;box-sizing:border-box;overflow:hidden}';
-document.head.appendChild(st);
-setTimeout(function(){
-document.querySelectorAll('button,div').forEach(function(e){
-if(e.textContent.trim()=='⚙️'&&e.getBoundingClientRect().top<150)e.style.display='none';
-});
-[...document.body.childNodes].forEach(function(c){
-if(c.nodeType==3&&c.textContent.trim().length>5)c.remove();
-});
+...
 },1000);
-</script></body>
+</script>
+</body>
 </html>
