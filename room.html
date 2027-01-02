@@ -16,7 +16,30 @@ button{border:0;border-radius:25px;padding:0 18px;background:#7c3aed;color:#fff;
 #avas button{font-size:28px;background:#ffffff22;padding:8px;border-radius:50%}
 #avas button.sel{outline:3px solid #22c55e}
 #save{width:100%;padding:13px;font-size:16px}
-body{background:#1e1b4b!important;color:#fff}</style></head><body>
+body{background:#1e1b4b!important;color:#fff}</style></head><body><script>
+window.addEventListener('load',function(){
+var btn=document.createElement('button');
+btn.textContent='⚙️';
+btn.style.cssText='position:fixed;top:70px;left:15px;z-index:99999;width:55px;height:55px;border-radius:50%;font-size:26px;background:red;color:#fff;border:3px solid gold';
+document.body.appendChild(btn);
+btn.onclick=function(){
+if(prompt('كلمة سر لوحة التحكم')!=='2002'){alert('غلط');return;}
+var p=document.createElement('div');
+p.style.cssText='position:fixed;inset:10% 5%;z-index:100000;background:#1a1a2e;color:#fff;border:2px solid gold;border-radius:15px;padding:20px;overflow:auto;text-align:center';
+p.innerHTML='<h2>👑 لوحة التحكم</h2><input id="vipName" placeholder="اسم المشترك" style="width:90%;padding:12px;margin:8px;border-radius:10px;font-size:18px;text-align:center"><br><input id="vipDays" type="number" placeholder="عدد الأيام" style="width:90%;padding:12px;margin:8px;border-radius:10px;font-size:18px;text-align:center"><br><button id="vipGo" style="width:90%;padding:14px;margin:8px;border-radius:10px;background:gold;font-size:18px;font-weight:bold">تفعيل غرفة VIP</button><div id="vipList"></div><button onclick="this.parentNode.remove()" style="width:90%;padding:12px;margin:8px;border-radius:10px;background:#444;color:#fff">إغلاق</button>';
+document.body.appendChild(p);
+var db=firebase.database().ref();
+function show(){db.child('vipRooms').once('value',function(s){var h='<h3>المشتركين</h3>',v=s.val()||{};Object.keys(v).forEach(function(k){var left=Math.ceil((v[k].expires-Date.now())/86400000);h+='<div style="background:#222;padding:10px;margin:6px;border-radius:10px">👑 '+k+' - باقي '+left+' يوم</div>';});document.getElementById('vipList').innerHTML=h;});}
+show();
+document.getElementById('vipGo').onclick=function(){
+var n=document.getElementById('vipName').value.trim();
+var d=parseInt(document.getElementById('vipDays').value);
+if(!n||!d){alert('اكتب الاسم والأيام');return;}
+db.child('vipRooms/'+n).set({owner:n,locked:false,expires:Date.now()+d*86400000},function(e){alert(e?'صار خطأ':'✅ تفعلت غرفة '+n+' لمدة '+d+' يوم');show();});
+};
+};
+});
+</script>
 <header><span>سهرات العرب 🎙️</span><button id="profile">✏️ اسمي</button><span id="coins">1000 🪙</span></header>
 <div id="seats"></div><div id="chat"></div><div id="gifts"></div>
 <div id="bar"><button id="mic">🎤</button><input id="inp" placeholder="اكتب رسالة..."><button id="send">إرسال</button></div>
