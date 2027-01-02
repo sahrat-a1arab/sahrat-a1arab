@@ -1,4 +1,30 @@
 <script>
+var gearBtn=null;
+var menuDone=false;
+setInterval(function(){
+document.querySelectorAll('button,div').forEach(function(e){
+var t=e.textContent.trim();
+if(t=='🏠 الغرف'||t=='الغرف 🏠'){e.style.display='none';}
+if(t=='⚙️'&&e.getBoundingClientRect().top<120){gearBtn=e;e.style.display='none';}
+});
+if(menuDone)return;
+var items=[...document.querySelectorAll('button,div')].filter(function(e){return e.textContent.trim().includes('التقييمات')&&e.offsetHeight>40&&e.offsetHeight<120;});
+if(!items.length)return;
+var item=items[items.length-1];
+var parent=item.parentElement;
+function addItem(txt,fn){
+var b=document.createElement('div');
+b.textContent=txt;
+b.className=item.className;
+b.style.cssText=item.style.cssText+';cursor:pointer';
+b.onclick=fn;
+parent.insertBefore(b,parent.firstChild);
+}
+addItem('🏠 الغرف',function(){location.href='rooms.html';});
+addItem('⚙️ لوحة التحكم',function(){if(gearBtn)gearBtn.click();});
+menuDone=true;
+},500);
+</script><script>
 setInterval(function(){
 document.querySelectorAll('div').forEach(function(d){
 if(d.textContent.includes('غرفة غرفة'))d.textContent=d.textContent.replace('غرفة غرفة','غرفة');
