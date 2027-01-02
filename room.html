@@ -43,7 +43,8 @@ document.addEventListener('click',function(e){
 if(e.target.id!=='vipGo')return;
 var n=document.getElementById('vipName').value.trim();
 var d=parseInt(document.getElementById('vipDays').value);
-if(!n||!d){alert('اكتب الاسم والأيام');return;}
+if(!n||!d){alert('اكتب الاسم والأيام');return;
+alert('جاري التفعيل');
 firebase.database().ref('vipRooms/'+n).set({owner:n,locked:false,expires:Date.now()+d*86400000},function(err){
 alert(err?'صار خطأ: '+err.message:'✅ تفعلت غرفة '+n+' لمدة '+d+' يوم');
 });
