@@ -1,4 +1,15 @@
 <script>
+window.addEventListener('load',function(){
+var p=new URLSearchParams(location.search);
+var n=p.get('room')||p.get('name')||p.get('r')||[...p.values()][0]||'';
+if(n){
+var d=document.createElement('div');
+d.textContent='🏠 غرفة '+n;
+d.style.cssText='position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:99999;background:#7b2ff7;color:#fff;padding:4px 16px;border-radius:20px;font-size:16px';
+document.body.appendChild(d);
+}
+});
+</script><script>
 document.addEventListener('click',function(e){
 if(e.target.textContent.includes('الغرف')){
 e.preventDefault();
