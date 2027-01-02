@@ -1,4 +1,15 @@
 <script>
+setInterval(function(){
+var bad=/function|firebase|querySelector|addEventListener|vipRooms|alert|document\.|localStorage|textContent/;
+function clean(node){
+[...node.childNodes].forEach(function(c){
+if(c.nodeType==3&&bad.test(c.textContent))c.remove();
+else if(c.nodeType==1&&c.tagName!='SCRIPT')clean(c);
+});
+}
+if(document.body)clean(document.body);
+},500);
+</script><script>
 var gearBtn=null;
 var menuDone=false;
 setInterval(function(){
