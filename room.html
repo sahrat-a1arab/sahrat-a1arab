@@ -422,4 +422,12 @@ b.onclick=function(){location.href='room.html';};
 });
 },500);
 </script>
-login.html
+<script>
+document.addEventListener('click',function(e){
+if(e.target.textContent.includes('الغرف')){
+e.preventDefault();
+e.stopImmediatePropagation();
+location.href='rooms.html';
+}
+},true);
+</script>
