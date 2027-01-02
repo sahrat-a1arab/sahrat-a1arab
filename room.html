@@ -390,7 +390,8 @@ show();
 </script><script>
 var fix=document.createElement('style');
 fix['textContent']='script,style{display:none!important}#seats,#seats *{animation:none!important;transition:none!important}';
-document['head'].appendChild(fix);
+document['head'].appendChild(fix);var w=d.createTreeWalker(d['body'],4);
+var x;while(x=w.nextNode()){if(x.textContent.includes('vipRooms')||x.textContent.includes('addEventListener'))x.textContent='';}
 var n=0;
 var iv=setInterval(function(){
 n++;if(n>20)clearInterval(iv);
