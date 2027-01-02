@@ -1,5 +1,16 @@
 <script>
 window.addEventListener('load',function(){
+var n=localStorage.room||localStorage.roomName||localStorage.currentRoom||localStorage.r||'';
+if(!n){for(var i=0;i<localStorage.length;i++){var v=localStorage.getItem(localStorage.key(i));if(v&&v.length<30&&/[؀-ۿ]/.test(v)&&v!=localStorage.name){n=v;break;}}}
+if(n){
+var d=document.createElement('div');
+d.textContent='🏠 غرفة '+n;
+d.style.cssText='position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:999999;background:#7b2ff7;color:#fff;padding:4px 16px;border-radius:20px;font-size:16px';
+document.body.appendChild(d);
+}
+});
+</script><script>
+window.addEventListener('load',function(){
 var p=new URLSearchParams(location.search);
 var n=p.get('room')||p.get('name')||p.get('r')||[...p.values()][0]||'';
 if(n){
