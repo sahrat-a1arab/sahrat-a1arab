@@ -273,3 +273,15 @@ button{background:linear-gradient(135deg,#7b2ff7,#f5c542)!important;color:#fff!i
 <script>
 window.alert = function(){};
 </script>
+<script>
+setTimeout(function(){
+  document.querySelectorAll('.seat').forEach(function(s){
+    s.addEventListener('click', function(){
+      setTimeout(function(){
+        var name = localStorage.getItem('name') || localStorage.getItem('username') || 'مغلق';
+        s.innerHTML = s.innerHTML.replace(/مايك\s*\d+/g, name).replace('فارغ', name);
+      }, 600);
+    });
+  });
+}, 1000);
+</script>
