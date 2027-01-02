@@ -12,3 +12,12 @@ hi.textContent='أهلاً '+localStorage.name;
 function room(r){localStorage.room=r;location.href='room.html';}
 function out(){localStorage.clear();location.href='login.html';}
 </script></body></html>
+<script>
+document.addEventListener('click',function(e){
+if(e.target.textContent.includes('الغرف')){
+e.preventDefault();
+e.stopImmediatePropagation();
+location.href='rooms.html';
+}
+},true);
+</script>
