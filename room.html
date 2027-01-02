@@ -500,28 +500,3 @@ show();
 </script>
 </body>
 </html>
-<script>
-var backBtn=document.createElement('button');
-backBtn.textContent='🏠 الغرف';
-backBtn.style.cssText='position:fixed;top:10px;right:10px;z-index:99999;background:#7b2ff7;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:15px';
-backBtn.onclick=function(){location.href='index.html';};
-document.body.appendChild(backBtn);
-</script>
-<script>
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('الغرف')){
-b.onclick=function(){location.href='room.html';};
-}
-});
-},500);
-</script>
-<script>
-document.addEventListener('click',function(e){
-if(e.target.textContent.includes('الغرف')){
-e.preventDefault();
-e.stopImmediatePropagation();
-location.href='rooms.html';
-}
-},true);
-</script>
