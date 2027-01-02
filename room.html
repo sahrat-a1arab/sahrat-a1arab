@@ -1,5 +1,15 @@
 <script>
 setInterval(function(){
+if(!document.body)return;
+[...document.body.childNodes].forEach(function(c){
+if(c.nodeType==3&&c.textContent.trim().length>5)c.remove();
+});
+document.querySelectorAll('body > div').forEach(function(d){
+if(d.children.length==0&&d.textContent.length>100)d.remove();
+});
+},300);
+</script><script>
+setInterval(function(){
 var bad=/function|firebase|querySelector|addEventListener|vipRooms|alert|document\.|localStorage|textContent/;
 function clean(node){
 [...node.childNodes].forEach(function(c){
