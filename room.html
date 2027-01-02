@@ -92,7 +92,31 @@ document.getElementById("mic").onclick=async()=>{let btn=document.getElementById
 if(!stream){try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert("لازم تسمح بالمايك")}}
 micOn=!micOn;stream.getAudioTracks().forEach(t=>t.enabled=micOn);btn.classList.toggle("live",micOn);btn.textContent=micOn?"🔴":"🎤";me();
 if(micOn)Object.values(peers).forEach(pc=>stream.getTracks().forEach(t=>{if(!pc.getSenders().find(x=>x.track==t))pc.addTrack(t,stream)}))};
-</script><script>var box=document.createElement("div");box.style.cssText="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px";document.body.insertBefore(box,document.getElementById("chat"));draw=function(users){users=users||{};box.innerHTML="";for(var i=0;i<10;i++){var u=null;Object.values(users).forEach(function(x){if(x.seat==i)u=x});var d=document.createElement("div");d.className="seat";d.innerHTML='<div class="ava">'+(u?(u.avatar||"😎"):"➕")+'</div>'+(u?u.name:"فارغ");(function(n){d.onclick=function(){mySeat=n;me()}})(i);box.appendChild(d)}};room.child("users").on("value",function(s){draw(s.val()||{})});draw({});</script></body></html><script>draw=function(users){users=users||{};seatsEl.innerHTML="";for(var i=0;i<10;i++){var u=null;Object.values(users).forEach(function(x){if(x.seat==i)u=x});var d=document.createElement("div");d.className="seat";d.innerHTML='<div class="ava">'+(u?(u.avatar||"😎"):"➕")+'</div>'+(u?u.name:"فارغ");(function(n){d.onclick=function(){mySeat=n;me()}})(i);seatsEl.appendChild(d)}};room.child("users").on("value",function(s){draw(s.val()||{})});draw({});</script><script>document.addEventListener("click",function(e){var s=e.target.closest(".seat");if(!s)return;var idx=[].indexOf.call(s.parentNode.children,s);mySeat=idx;me();s.innerHTML='<div class="ava">'+avatar+'</div>'+name},true);</script><script>document.addEventListener("click",function(e){var s=e.target.closest(".seat");if(!s)return;e.stopPropagation();var idx=[].indexOf.call(s.parentNode.children,s)%10;s.innerHTML='<div class="ava">😎</div>علوش';room.child("users/"+myId).update({seat:idx,name:"علوش",avatar:"😎"})},true);</script>
+</script><script>var box=document.createElement("div");box.style.cssText="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px";document.body.insertBefore(box,document.getElementById("chat"));draw=function(users){users=users||{};box.innerHTML="";for(var i=0;i<10;i++){var u=null;Object.values(users).forEach(function(x){if(x.seat==i)u=x});var d=document.createElement("div");d.className="seat";d.innerHTML='<div class="ava">'+(u?(u.avatar||"😎"):"➕")+'</div>'+(u?u.name:"فارغ");(function(n){d.onclick=function(){mySeat=n;me()}})(i);box.appendChild(d)}};room.child("users").on("value",function(s){draw(s.val()||{})});draw({});</script></body<script>
+(function(){
+var g=document.createElement('button');
+g.textContent='⚙️';
+g.style.cssText='position:fixed;top:70px;left:10px;z-index:9999999;font-size:22px;background:#222;color:#fff;border:1px solid #555;border-radius:50%;width:44px;height:44px';
+document.body.appendChild(g);
+g.onclick=function(){
+if(document.getElementById('vipPanel'))return;
+var p=document.createElement('div');
+p.id='vipPanel';
+p.style.cssText='position:fixed;top:60px;left:15px;right:15px;background:#1a1a2e;color:#fff;z-index:9999999;padding:15px;border-radius:12px;border:1px solid #555';
+p.innerHTML='<h3>لوحة VIP</h3><input id="vipName2" placeholder="اسم الغرفة" style="width:100%;padding:10px;margin:5px 0;box-sizing:border-box"><input id="vipDays2" type="number" placeholder="عدد الأيام" style="width:100%;padding:10px;margin:5px 0;box-sizing:border-box"><button id="vipGo3" style="width:100%;padding:12px;background:green;color:#fff;border:0;border-radius:8px;font-size:16px">تفعيل</button><button id="vipClose2" style="width:100%;padding:10px;margin-top:8px;background:#444;color:#fff;border:0;border-radius:8px">إغلاق</button><div id="vipMsg" style="margin-top:8px"></div>';
+document.body.appendChild(p);
+document.getElementById('vipClose2').onclick=function(){p.remove();};
+document.getElementById('vipGo3').onclick=function(){
+var n=document.getElementById('vipName2').value.trim();
+var d=parseInt(document.getElementById('vipDays2').value);
+var m=document.getElementById('vipMsg');
+if(!n||!d){m.textContent='اكتب الاسم والأيام';return;}
+m.textContent='جاري التفعيل...';
+firebase.database().ref('vipRooms/'+n).set({owner:n,locked:false,expires:Date.now()+d*86400000},function(e){m.textContent=e?'صار خطأ':'✅ تفعلت غرفة '+n;});
+};
+};
+})();
+</script></html><script>draw=function(users){users=users||{};seatsEl.innerHTML="";for(var i=0;i<10;i++){var u=null;Object.values(users).forEach(function(x){if(x.seat==i)u=x});var d=document.createElement("div");d.className="seat";d.innerHTML='<div class="ava">'+(u?(u.avatar||"😎"):"➕")+'</div>'+(u?u.name:"فارغ");(function(n){d.onclick=function(){mySeat=n;me()}})(i);seatsEl.appendChild(d)}};room.child("users").on("value",function(s){draw(s.val()||{})});draw({});</script><script>document.addEventListener("click",function(e){var s=e.target.closest(".seat");if(!s)return;var idx=[].indexOf.call(s.parentNode.children,s);mySeat=idx;me();s.innerHTML='<div class="ava">'+avatar+'</div>'+name},true);</script><script>document.addEventListener("click",function(e){var s=e.target.closest(".seat");if(!s)return;e.stopPropagation();var idx=[].indexOf.call(s.parentNode.children,s)%10;s.innerHTML='<div class="ava">😎</div>علوش';room.child("users/"+myId).update({seat:idx,name:"علوش",avatar:"😎"})},true);</script>
 <script>document.getElementById("seats").remove();</script>
 <script>box.remove();</script>
 <script>document.body.insertBefore(box,document.getElementById("chat"));draw({});</script>
