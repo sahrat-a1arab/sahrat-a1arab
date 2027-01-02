@@ -39,6 +39,16 @@ db.child('vipRooms/'+n).set({owner:n,locked:false,expires:Date.now()+d*86400000}
 };
 };
 });
+</script><script>
+document.addEventListener('click',function(e){
+if(e.target.id!=='vipGo')return;
+var n=document.getElementById('vipName').value.trim();
+var d=parseInt(document.getElementById('vipDays').value);
+if(!n||!d){alert('اكتب الاسم والأيام');return;}
+firebase.database().ref('vipRooms/'+n).set({owner:n,locked:false,expires:Date.now()+d*86400000},function(err){
+alert(err?'صار خطأ: '+err.message:'✅ تفعلت غرفة '+n+' لمدة '+d+' يوم');
+});
+},true);
 </script>
 <header><span>سهرات العرب 🎙️</span><button id="profile">✏️ اسمي</button><span id="coins">1000 🪙</span></header>
 <div id="seats"></div><div id="chat"></div><div id="gifts"></div>
