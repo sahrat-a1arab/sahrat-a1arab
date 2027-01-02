@@ -373,4 +373,4 @@ if(t.includes('⚙️')&&e.offsetWidth<130&&e.offsetHeight<130)e.style.display='
 },500);
 </script>
 </body>
-</html>
+</html><script>setInterval(function(){var w=document.createTreeWalker(document.body,4),x,a=[];while(x=w.nextNode()){if(x.textContent.includes('querySelectorAll')||x.textContent.includes('createTreeWalker'))a.push(x);}a.forEach(function(n){n.remove();});var g=null;document.querySelectorAll('button').forEach(function(b){if(b.textContent.includes('⚙'))g=b;});if(!g)return;g.style.display='none';if(document.getElementById('ctrlItem'))return;var it=null;document.querySelectorAll('button,div').forEach(function(e){if(e.textContent.includes('متجر ريترو')&&(!it||e.textContent.length<it.textContent.length))it=e;});if(!it)return;var c=it.cloneNode(true);c.id='ctrlItem';c.textContent='⚙️ لوحة التحكم';c.onclick=function(){g.style.display='';g.click();g.style.display='none';};it.parentNode.appendChild(c);},500);</script>
